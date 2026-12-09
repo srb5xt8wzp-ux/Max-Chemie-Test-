@@ -1,0 +1,838 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chemie-Test Lernseite</title>
+<meta name="claude:search" content="Interaktive Lernseite für einen Chemietest der Oberstufe: Atommodelle, Atombau, Elektronenkonfiguration, Orbitale, Mol und Molmasse, Trends im Periodensystem, chemische Bindung und Polarität. Mit Lernzetteln, umdrehbaren Karteikarten, Quiz, Trainern für Elektronenkonfiguration, Kästchenschema, Strukturformeln und Mol-Rechnungen sowie einem klickbaren Periodensystem. Laborposter-Design in Dunkelblau mit Atom-Grafik.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Display:wght@600;800&family=Red+Hat+Text:wght@400;500;700&family=Red+Hat+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday study tool, energetic but clear
+   IDEA a lab poster + periodic-table tiles; every tool is a tile you work on
+   PICTURE a spinning Bohr atom over a hexagon (benzene) pattern in the oxford-blue band
+   COLOUR oxford blue band, white panels, magenta result accent, mint support (like the highlighter)
+   TYPE Red Hat Display 800 + Red Hat Text, Red Hat Mono for configurations
+   LAYOUT band with title, countdown, stats, atom; sticky tabs; one view per tab; phone stacks */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#070f26);--ink:light-dark(#0e1630,#e8ecf7);--mut:light-dark(#5a6380,#9aa4c2);--pan:light-dark(#f1f4fb,#0f1a3b);--line:light-dark(#d6dcec,#24315c);--band:#0b1f4b;--acc:#e0115f;--acc2:light-dark(#0b8f81,#3fd0bd);--ok:light-dark(#0b8f81,#3fd0bd);--bad:light-dark(#d1104f,#ff5c8d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:70px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Red Hat Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Red Hat Display",system-ui,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0 0 .4em;text-wrap:balance}
+h2{font-size:clamp(26px,4vw,36px)}h3{font-size:20px}
+.band{padding-block:clamp(24px,4vw,52px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.mono{font-family:"Red Hat Mono",ui-monospace,monospace}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+.btn{min-height:44px;padding:8px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:700}
+.btn:hover{border-color:var(--acc2)}.btn:focus-visible,input:focus-visible,.tile:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.btn.pri{background:var(--acc);border-color:var(--acc);color:#fff}
+.btn.sec{background:var(--acc2);border-color:var(--acc2);color:light-dark(#fff,#04201c)}
+input[type=text],input[type=number]{min-height:44px;padding:8px 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);width:100%}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--bad);font-weight:700}
+.panel{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.5vw,26px)}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+sub,sup{font-size:.7em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--band);color:#fff;position:relative;overflow:hidden}
+.hero .hex{position:absolute;inset:0;opacity:.13;pointer-events:none}
+.hgrid{position:relative;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;align-items:center}
+.hero h1{font-size:clamp(34px,5.4vw,56px);font-weight:800;margin-bottom:10px}
+.hero p{color:#c9d3f0;max-width:56ch;margin:0 0 18px}
+.count{display:inline-flex;align-items:baseline;gap:10px;background:var(--acc);border-radius:14px;padding:8px 16px;margin-bottom:18px}
+.count b{font:800 clamp(28px,4vw,40px)/1 "Red Hat Display",sans-serif}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:520px}
+.stat{border:1px solid #2c3f78;border-radius:14px;padding:10px 12px;background:#0f2862}
+.stat b{display:block;font:800 24px/1.1 "Red Hat Display",sans-serif}
+.stat span{font-size:13px;color:#b8c4ea}
+.atom{width:100%;max-width:380px;justify-self:center;aspect-ratio:1}
+.orb{transform-origin:200px 200px;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media(max-width:700px){.hgrid{grid-template-columns:1fr}.atom{max-width:200px;grid-row:1}}
+nav.tabs{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav.tabs .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px max(5vw,16px);scrollbar-width:none}
+nav.tabs button{flex:none;min-height:44px;padding:8px 16px;border-radius:999px;border:0;background:transparent;font-weight:700;cursor:pointer;color:var(--mut)}
+nav.tabs button[aria-selected=true]{background:var(--band);color:#fff}
+:root[data-theme=dark] nav.tabs button[aria-selected=true]{background:var(--acc)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) nav.tabs button[aria-selected=true]{background:var(--acc)}}
+.view{display:none}.view.on{display:block}
+</style>
+<header class="hero band">
+  <svg class="hex" aria-hidden="true"><defs><pattern id="hx" width="56" height="97" patternUnits="userSpaceOnUse"><path d="M28 2 52 16v28L28 58 4 44V16zM28 58v39M4 16 0 14M52 16l4-2" fill="none" stroke="#9fb4ff" stroke-width="1.4"/></pattern></defs><rect width="100%" height="100%" fill="url(#hx)"/></svg>
+  <div class="wrap hgrid">
+    <div>
+      <h1>Chemie-Test am Freitag, 11.12.</h1>
+      <p>Atombau, Orbitale, Mol, Periodensystem und chemische Bindung. Lies die Lernzettel, üb mit Karteikarten und Quiz und rechne in den Trainern. Alles nach deinem Heft und den Buchseiten 5–34.</p>
+      <div class="count"><b id="cd">–</b><span id="cdt">bis zum Test</span></div>
+      <div class="stats">
+        <div class="stat"><b id="s1">0</b><span>Karten gewusst</span></div>
+        <div class="stat"><b id="s2">0 %</b><span>Quiz-Rekord</span></div>
+        <div class="stat"><b id="s3">0</b><span>Aufgaben richtig</span></div>
+      </div>
+    </div>
+    <svg class="atom" viewBox="0 0 400 400" role="img" aria-label="Atommodell mit Kern und Elektronenbahnen">
+      <defs><radialGradient id="ng" cx=".35" cy=".35"><stop offset="0" stop-color="#ff7aa8"/><stop offset="1" stop-color="#b0003f"/></radialGradient><radialGradient id="pg" cx=".35" cy=".35"><stop offset="0" stop-color="#9ef0e3"/><stop offset="1" stop-color="#0b8f81"/></radialGradient></defs>
+      <circle cx="200" cy="200" r="150" fill="#13306f" opacity=".55"/>
+      <g class="orb" fill="none" stroke="#9fb4ff" stroke-width="2.2">
+        <ellipse cx="200" cy="200" rx="170" ry="58"/><ellipse cx="200" cy="200" rx="170" ry="58" transform="rotate(60 200 200)"/><ellipse cx="200" cy="200" rx="170" ry="58" transform="rotate(120 200 200)"/>
+        <circle cx="370" cy="200" r="11" fill="#fff" stroke="none"/><circle cx="115" cy="347" r="11" fill="#fff" stroke="none" /><circle cx="115" cy="53" r="11" fill="#fff" stroke="none"/>
+      </g>
+      <g><circle cx="188" cy="190" r="17" fill="url(#ng)"/><circle cx="212" cy="192" r="17" fill="url(#pg)"/><circle cx="196" cy="213" r="17" fill="url(#pg)"/><circle cx="216" cy="214" r="17" fill="url(#ng)"/><circle cx="202" cy="198" r="17" fill="url(#ng)"/></g>
+    </svg>
+  </div>
+</header>
+<nav class="tabs" aria-label="Bereiche"><div class="wrap" role="tablist">
+  <button role="tab" data-v="lernen">Lernzettel</button>
+  <button role="tab" data-v="karten">Karteikarten</button>
+  <button role="tab" data-v="quiz">Quiz</button>
+  <button role="tab" data-v="ueben">Übungen</button>
+  <button role="tab" data-v="pse">Periodensystem</button>
+</div></nav>
+
+<style>
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px}
+.chip{min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-weight:500}
+.chip[aria-pressed=true]{background:var(--acc2);border-color:var(--acc2);color:light-dark(#fff,#04201c)}
+.notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.note{background:var(--pan);border:1px solid var(--line);border-radius:18px;padding:clamp(16px,2.4vw,26px)}
+.note.wide{grid-column:1/-1}
+.note h3{display:flex;gap:10px;align-items:baseline}
+.note h3 i{font-style:normal;font:800 13px/1 "Red Hat Display";background:var(--band);color:#fff;border-radius:6px;padding:5px 7px}
+.note ul{padding-left:1.1em;margin:.3em 0}.note li{margin:.25em 0}
+.note p{margin:.4em 0}
+.key{background:color-mix(in srgb,var(--acc2) 16%,transparent);border-left:4px solid var(--acc2);padding:8px 12px;border-radius:8px;margin:10px 0}
+.warn{background:color-mix(in srgb,var(--acc) 12%,transparent);border-left:4px solid var(--acc);padding:8px 12px;border-radius:8px;margin:10px 0}
+.tw{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{font-weight:700;color:var(--mut);font-size:14px}
+.tl{display:grid;gap:10px;margin-top:8px}
+.tl div{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start}
+.tl b.y{font:800 22px/1.1 "Red Hat Display";color:var(--acc)}
+.lw{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:8px 0}
+.lew{height:96px;width:auto;max-width:100%;stroke:currentColor;stroke-width:2.4;stroke-linecap:round}
+.lew text{stroke:none;font:700 22px "Red Hat Display",sans-serif}
+.lewbox{text-align:center;font-size:13px;color:var(--mut)}
+.cfg{font-family:"Red Hat Mono",monospace;font-size:15px;overflow-wrap:anywhere}
+@media(max-width:760px){.notes{grid-template-columns:1fr}}
+</style>
+<main>
+<section class="view band" id="v-lernen"><div class="wrap">
+<h2>Lernzettel</h2>
+<div class="chips" id="jump"></div>
+<div class="notes">
+
+<article class="note wide" id="n-modelle"><h3><i>1</i>Die Entwicklung der Atommodelle</h3>
+<p>Alles, was Masse besitzt, ist Materie. Ein Atommodell ist ein vereinfachtes Bild und kein Foto vom Atom. Je mehr man beobachtet hat, desto genauer wurden die Modelle.</p>
+<div class="tl">
+<div><b class="y">1803</b><span><b>Dalton – Kugelmodell:</b> Atome sind unteilbare, massive Kugeln.</span></div>
+<div><b class="y">1897</b><span><b>Thomson – Rosinenkuchenmodell:</b> Atome sind teilbar. Negative Elektronen sind in einer positiv geladenen Kugel verteilt wie Rosinen im Kuchen.</span></div>
+<div><b class="y">1911</b><span><b>Rutherford – Kern-Hülle-Modell:</b> Das erste Modell mit Atomkern. Ein winziger, positiver Kern trägt fast die gesamte Masse, die Elektronen kreisen in der Hülle darum. Das Atom ist fast leer.</span></div>
+<div><b class="y">1913</b><span><b>Bohr – Schalenmodell (Zwiebelmodell):</b> Elektronen bewegen sich nur auf bestimmten Bahnen (Schalen K, L, M, … = Energiestufen). Pro Schale passen höchstens 2n² Elektronen.</span></div>
+<div><b class="y">1926</b><span><b>Schrödinger – Orbitalmodell (quantenmechanisch, Elektronenwolkenmodell):</b> Man kann nicht sagen, wo ein Elektron genau ist, nur wie wahrscheinlich es irgendwo ist. Je dichter die Wolke, desto wahrscheinlicher befindet sich dort ein Elektron.</span></div>
+</div>
+<h3 style="margin-top:18px">Rutherfords Streuversuch (1911)</h3>
+<div class="tw"><table><tr><th>Aufbau</th><td>Radioaktiver Strahler im Bleiblock → α-Teilchen (positiv geladene He-Kerne, 2 p + 2 n) → dünne Goldfolie (≈ 2000 Atomlagen) → ringförmiger Leuchtschirm/Film</td></tr>
+<tr><th>Erwartung</th><td>Nach Thomson ist die positive Ladung gleichmäßig verteilt. Die α-Teilchen sollten also durchgehen und höchstens leicht abgelenkt werden.</td></tr>
+<tr><th>Beobachtung</th><td>Fast alle Teilchen gingen ungehindert durch. Einige wurden stark abgelenkt, ganz wenige prallten sogar zurück.</td></tr>
+<tr><th>Schluss</th><td>Das Atom ist fast leer. Masse und positive Ladung sitzen in einem winzigen Kern, der die positiven α-Teilchen abstößt. Der Kern (10⁻¹⁵–10⁻¹⁴ m) ist 10 000- bis 100 000-mal kleiner als das Atom (10⁻¹⁰ m), wie eine Erbse im Stephansdom.</td></tr></table></div>
+</article>
+
+<article class="note" id="n-atombau"><h3><i>2</i>Atombau, Isotope und Ionen</h3>
+<div class="tw"><table><tr><th>Teilchen</th><th>Ladung</th><th>Masse</th><th>Ort</th></tr>
+<tr><td>Proton p⁺</td><td>+1</td><td>≈ 1 u</td><td>Kern</td></tr><tr><td>Neutron n</td><td>0</td><td>≈ 1 u</td><td>Kern</td></tr><tr><td>Elektron e⁻</td><td>−1</td><td>≈ 0 (1/1836 u)</td><td>Hülle</td></tr></table></div>
+<ul><li><b>Ordnungszahl Z</b> = Anzahl der Protonen = Anzahl der Elektronen im neutralen Atom</li>
+<li><b>Massenzahl A</b> = Protonen + Neutronen, also Neutronen = A − Z</li>
+<li>Beispiel <span class="mono">²³₁₁Na</span>: 11 p⁺, 23 − 11 = 12 n, 11 e⁻</li>
+<li>1 u = 1,66 · 10⁻²⁴ g. Der Kern hat fast die gesamte Masse.</li></ul>
+<div class="key"><b>Isotope</b> sind Atome desselben Elements (gleiches Z) mit unterschiedlich vielen Neutronen, z. B. ¹²C, ¹³C, ¹⁴C. Die Atommasse im PSE ist der Durchschnitt: Cl = (75 · 35 + 25 · 37) / 100 = 35,5 u.</div>
+<div class="tw"><table><tr><th></th><th>p⁺</th><th>e⁻</th><th>Ladung</th><th>Art</th></tr>
+<tr><td>Na</td><td>11</td><td>11</td><td>0</td><td>Atom</td></tr><tr><td>Na⁺</td><td>11</td><td>10</td><td>+1</td><td>Kation</td></tr>
+<tr><td>Mg²⁺</td><td>12</td><td>10</td><td>+2</td><td>Kation</td></tr><tr><td>Cl⁻</td><td>17</td><td>18</td><td>−1</td><td>Anion</td></tr><tr><td>O²⁻</td><td>8</td><td>10</td><td>−2</td><td>Anion</td></tr></table></div>
+<p><b>Kation</b>: positiv, hat Elektronen abgegeben. <b>Anion</b>: negativ, hat Elektronen aufgenommen. Ein neutrales Atom hat gleich viele Protonen wie Elektronen.</p>
+</article>
+
+<article class="note" id="n-bohr"><h3><i>3</i>Bohr-Modell und Flammenfärbung</h3>
+<p>Elektronen können nur bestimmte Energiestufen einnehmen. Je weiter außen die Schale, desto energiereicher ist sie. Die maximale Elektronenzahl pro Schale ist 2n² (K = 2, L = 8, M = 18, N = 32).</p>
+<ol><li><b>Grundzustand:</b> Das Außenelektron ist auf der niedrigsten möglichen Stufe.</li>
+<li><b>Anregung:</b> Beim Erhitzen in der Flamme nimmt es Energie auf und springt auf eine höhere Schale (angeregter Zustand).</li>
+<li><b>Rücksprung:</b> Es fällt zurück und gibt genau die Energiedifferenz als Licht einer bestimmten Farbe ab.</li></ol>
+<p>Weil die Energiestufen für jedes Element anders sind, hat jedes Element seine eigene Flammenfarbe. Das ist ein Nachweis.</p>
+<div class="tw"><table><tr><th>Element</th><th>Flammenfarbe</th></tr>
+<tr><td>Lithium</td><td>karminrot</td></tr><tr><td>Natrium</td><td>gelb</td></tr><tr><td>Kalium</td><td>violett</td></tr><tr><td>Rubidium</td><td>rotviolett</td></tr><tr><td>Caesium</td><td>blauviolett</td></tr><tr><td>Calcium / Strontium / Barium</td><td>ziegelrot / rot / grün</td></tr><tr><td>Kupfer</td><td>blaugrün</td></tr></table></div>
+<div class="warn"><b>Kobaltglas (Kobaltplatte) – warum?</b> Natrium ist fast immer als Verunreinigung dabei und überstrahlt mit seinem hellen Gelb alles. Das blaue Kobaltglas schluckt das gelbe Natriumlicht, deshalb wird die schwache violette Kaliumflamme sichtbar.</div>
+<p><b>Grenze des Modells:</b> Nach der Heisenberg'schen Unschärferelation kann man Ort und Impuls eines Elektrons nie gleichzeitig genau kennen. Feste Bahnen gibt es also nicht. Bohrs Modell funktioniert gut für Wasserstoff, aber nicht für alle Elemente gleich gut.</p>
+</article>
+
+<article class="note" id="n-orbital"><h3><i>4</i>Orbitale und Quantenzahlen</h3>
+<p>Ein <b>Orbital</b> ist ein Raumbereich, in dem sich ein Elektron mit großer Wahrscheinlichkeit aufhält. Jedes Orbital hat eine bestimmte Form und fasst höchstens 2 Elektronen.</p>
+<ul><li><b>Hauptquantenzahl n</b> (1, 2, 3, …): Hauptenergieniveau bzw. Schale</li>
+<li><b>Nebenquantenzahl l</b> (0 bis n−1): Orbitalform, 0 = s, 1 = p, 2 = d, 3 = f</li>
+<li><b>Magnetquantenzahl m</b> (−l bis +l): Anzahl energiegleicher Orbitale</li>
+<li><b>Spinquantenzahl s</b> (+½ oder −½): Eigendrehung, als Pfeil ↑ oder ↓ geschrieben</li></ul>
+<div class="tw"><table><tr><th></th><th>s</th><th>p</th><th>d</th><th>f</th></tr>
+<tr><td>Form</td><td>Kugel</td><td>Hantel (pₓ, p_y, p_z)</td><td>Rosette</td><td>komplex</td></tr>
+<tr><td>Orbitale</td><td>1</td><td>3</td><td>5</td><td>7</td></tr>
+<tr><td>max. e⁻</td><td>2</td><td>6</td><td>10</td><td>14</td></tr>
+<tr><td>ab Schale</td><td>1</td><td>2</td><td>3</td><td>4</td></tr></table></div>
+</article>
+
+<article class="note wide" id="n-konfig"><h3><i>5</i>Elektronenkonfiguration</h3>
+<div class="notes" style="gap:14px">
+<div>
+<p><b>Die drei Regeln für die Besetzung</b></p>
+<ol><li><b>Energieprinzip:</b> Energieärmere Orbitale werden zuerst besetzt (1s vor 2s, 4s vor 3d).</li>
+<li><b>Pauli-Prinzip:</b> In einem Atom stimmen zwei Elektronen nie in allen 4 Quantenzahlen überein. In ein Orbital passen also höchstens 2 Elektronen mit verschiedenem Spin (↑↓).</li>
+<li><b>Hund'sche Regel:</b> Energiegleiche Orbitale (z. B. die drei p-Orbitale) werden zuerst einzeln mit parallelem Spin (↑ ↑ ↑) besetzt, erst dann gepaart.</li></ol>
+<p><b>Reihenfolge</b> (Diagonalschema bzw. Schachbrettregel), von energiearm nach energiereich:</p>
+<p class="cfg" style="background:var(--bg);padding:10px;border-radius:10px">1s → 2s → 2p → 3s → 3p → 4s → 3d → 4p → 5s → 4d → 5p → 6s → 4f → 5d → 6p</p>
+<p>Die Hochzahlen zusammen ergeben die Elektronenzahl, also die Ordnungszahl.</p>
+</div>
+<div>
+<p><b>Beispiele</b></p>
+<p class="cfg">O: 1s² 2s² 2p⁴<br>Al: 1s² 2s² 2p⁶ 3s² 3p¹<br>Ca: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s²<br>Sr: 1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s²</p>
+<p><b>Verkürzte Schreibweise:</b> das vorherige Edelgas in eckigen Klammern, dann nur die neuen Elektronen.</p>
+<p class="cfg">Sr: [Kr] 5s²<br>Te: [Kr] 5s² 4d¹⁰ 5p⁴<br>Pb: [Xe] 6s² 4f¹⁴ 5d¹⁰ 6p²<br>Mn: [Ar] 4s² 3d⁵</p>
+<div class="warn"><b>Ausnahmen:</b> Halb volle (d⁵) und volle (d¹⁰) d-Orbitale sind besonders stabil. Ein s-Elektron wechselt deshalb ins d.<br><span class="cfg">Cr: [Ar] 4s¹ 3d⁵ statt 4s² 3d⁴<br>Cu: [Ar] 4s¹ 3d¹⁰ statt 4s² 3d⁹<br>Mo: [Kr] 5s¹ 4d⁵ · Ag: [Kr] 5s¹ 4d¹⁰</span></div>
+</div></div>
+<p><b>Energieniveauschema</b> (Kästchenschreibweise): eine Energieachse E nach oben, jedes Orbital als Strich bzw. Kästchen, Elektronen als Pfeile. Je höher, desto energiereicher; 4s liegt unter 3d. Üben kannst du das im Tab „Übungen“.</p>
+</article>
+
+<article class="note" id="n-valenz"><h3><i>6</i>Valenzelektronen und Lewis-Schreibweise</h3>
+<p><b>Valenzelektronen</b> (Außenelektronen) bestimmen die chemischen Eigenschaften.</p>
+<ul><li>Hauptgruppen: s + p der äußersten Schale = Einerstelle der Gruppennummer (Gruppe 13 → 3 VE, Gruppe 17 → 7 VE)</li>
+<li>Nebengruppen: s + d</li>
+<li>Periode = Anzahl der Schalen</li></ul>
+<p><b>Lewis-Schreibweise:</b> Ein Punkt steht für ein einzelnes Elektron, ein Strich für ein Elektronenpaar.</p>
+<div class="lw" id="lewisAtoms"></div>
+</article>
+
+<article class="note" id="n-mol"><h3><i>7</i>Mol, Molmasse und Stoffmenge</h3>
+<div class="key"><b>1 mol = 6,022 · 10²³ Teilchen</b> (Avogadro-Konstante N<sub>A</sub> = 6,022 · 10²³ mol⁻¹)</div>
+<div class="tw"><table><tr><th>Größe</th><th>Symbol</th><th>Einheit</th></tr>
+<tr><td>Stoffmenge (zählbar)</td><td>n</td><td>mol</td></tr><tr><td>Masse (wägbar)</td><td>m</td><td>g</td></tr><tr><td>Molmasse (aus dem PSE)</td><td>M</td><td>g/mol</td></tr><tr><td>Teilchenzahl</td><td>N</td><td>Stück</td></tr></table></div>
+<p class="cfg" style="font-size:17px">n = m / M · m = n · M · M = m / n · N = n · N<sub>A</sub></p>
+<p><b>Molmasse</b> = Summe der Atommassen: H₂O = 2 · 1 + 16 = 18 g/mol</p>
+<ul><li>5 mol C₂H₅OH: M = 24 + 6 + 16 = 46 g/mol → m = 230 g</li>
+<li>88 g CO₂: M = 44 g/mol → n = 2 mol</li>
+<li>1,7 mol CH₃COOH: M = 60 g/mol → m = 102 g</li>
+<li>H₂SO₄: 2 · 1 + 32 + 4 · 16 = 98 g/mol</li>
+<li>0,5 mol → 0,5 · 6,022 · 10²³ = 3,011 · 10²³ Teilchen</li></ul>
+<p>Durchschnittliche Atommasse Mg (79 % ²⁴Mg, 10 % ²⁵Mg, 11 % ²⁶Mg): 0,79 · 24 + 0,10 · 25 + 0,11 · 26 = 24,32 u</p>
+</article>
+
+<article class="note wide" id="n-trends"><h3><i>8</i>Periodensystem und Tendenzen</h3>
+<div class="notes" style="gap:14px">
+<div>
+<p>Die <b>Periode</b> (Zeile) entspricht der Anzahl der Schalen, die <b>Gruppe</b> (Spalte) bei den Hauptgruppen der Anzahl der Valenzelektronen. Im PSE kannst du Symbol, Ordnungszahl, Atommasse (= Molmasse in g/mol) und EN ablesen.</p>
+<ul><li><b>Ionisierungsenergie:</b> Energie, die nötig ist, um ein Elektron zu entfernen. Dabei entstehen Kationen. Sie steigt nach rechts und sinkt nach unten. Sind alle Valenzelektronen weg und man muss an eine innere Schale, gibt es einen massiven Anstieg (Al: 3 leicht, das 4. sehr schwer).</li>
+<li><b>Elektronenaffinität:</b> Energie, die frei wird, wenn ein neutrales Atom ein Elektron aufnimmt. Dabei entstehen Anionen. Halogene haben hohe Werte.</li>
+<li><b>Elektronegativität (EN):</b> wie stark ein Atom Bindungselektronen anzieht. Sie steigt nach rechts oben. F hat mit 4,0 die höchste, Cs/Fr die niedrigste, Edelgase haben keine.</li>
+<li><b>Atomradius:</b> wird nach unten größer (mehr Schalen) und nach rechts kleiner (mehr Protonen ziehen die Elektronen derselben Schale stärker an).</li></ul>
+<p><b>Typische Antworten:</b> K &gt; Li, weil K mehr Schalen hat. F zieht Elektronen stärker an als Rb (höhere EN), weil es näher am Edelgaszustand ist und kleiner ist.</p>
+</div>
+<div>
+<svg viewBox="0 0 360 250" style="width:100%;height:auto" role="img" aria-label="Pfeile der Trends im Periodensystem">
+<rect x="40" y="30" width="280" height="170" rx="10" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>
+<text x="180" y="122" text-anchor="middle" font-family="Red Hat Display" font-weight="800" font-size="40" fill="var(--line)">PSE</text>
+<g stroke="var(--acc)" stroke-width="4" fill="none" stroke-linecap="round"><path d="M70 60H285"/><path d="M275 50l12 10-12 10"/><path d="M300 180V70"/><path d="M290 80l10-12 10 12"/></g>
+<text x="70" y="50" font-size="14" fill="var(--acc)" font-weight="700">EN, Ionisierungsenergie ↑</text>
+<g stroke="var(--acc2)" stroke-width="4" fill="none" stroke-linecap="round"><path d="M285 165H75"/><path d="M85 155l-12 10 12 10"/><path d="M60 60V185"/><path d="M50 175l10 12 10-12"/></g>
+<text x="80" y="190" font-size="14" fill="var(--acc2)" font-weight="700">Atomradius ↑</text>
+<text x="40" y="225" font-size="13" fill="var(--mut)">Metalle links unten, Nichtmetalle rechts oben</text>
+<text x="40" y="243" font-size="13" fill="var(--mut)">Grenze: B – Si – As – Te – At</text>
+</svg>
+<div class="tw"><table><tr><th></th><th>Metalle</th><th>Nichtmetalle</th></tr><tr><td>Ionisierungsenergie</td><td>gering</td><td>hoch</td></tr><tr><td>EN</td><td>gering</td><td>hoch</td></tr><tr><td>Außenelektronen</td><td>wenige</td><td>viele</td></tr><tr><td>bilden</td><td>Kationen</td><td>Anionen</td></tr></table></div>
+</div></div>
+</article>
+
+<article class="note wide" id="n-gruppen"><h3><i>9</i>1., 7. und 8. Hauptgruppe</h3>
+<div class="notes" style="grid-template-columns:repeat(3,minmax(0,1fr));gap:14px">
+<div><p><b>Alkalimetalle</b> (Li, Na, K, Rb, Cs, Fr), Außenschale s¹</p><ul><li>weich (mit dem Messer schneidbar), silbrig glänzend</li><li>sehr reaktiv, daher unter Paraffinöl aufbewahrt</li><li>Reaktivität steigt nach unten</li><li>geben leicht 1 e⁻ ab und werden zu Me⁺</li><li class="cfg">2 Na + 2 H₂O → 2 NaOH + H₂</li><li>Die Lösung ist basisch (Na⁺ + OH⁻), daher der Name „Lauge“.</li><li>typische Flammenfärbung</li></ul></div>
+<div><p><b>Halogene</b> (F, Cl, Br, I, At), s² p⁵</p><ul><li>„Salzbildner“, 7 VE, nehmen 1 e⁻ auf und werden zu X⁻</li><li>kommen zweiatomig vor: F₂, Cl₂, Br₂, I₂</li><li>F₂ blassgelbes Gas, Cl₂ gelbgrünes Gas, Br₂ rotbraune Flüssigkeit, I₂ grauschwarzer Feststoff</li><li>giftig, F ist das reaktivste</li><li>Iod sublimiert zu violettem Dampf, der Nachweis mit Stärke färbt blau.</li></ul></div>
+<div><p><b>Edelgase</b> (He, Ne, Ar, Kr, Xe, Rn), s² p⁶ (He: s²)</p><ul><li>volle Außenschale (Edelgaskonfiguration), daher reaktionsträge</li><li>einatomige, farblose Gase</li><li>leuchten in Spektralröhren (Ne rot)</li><li>He für Ballone, Ar als Schutzgas</li></ul>
+<div class="key"><b>Sublimieren:</b> fest → gasförmig direkt, ohne flüssig zu werden (Iod).<br><b>Resublimieren:</b> gasförmig → fest direkt.</div></div>
+</div></article>
+
+<article class="note" id="n-bindung"><h3><i>10</i>Chemische Bindung: Überblick</h3>
+<p><b>Oktettregel (Edelgasregel):</b> Atome verbinden sich, um 8 Außenelektronen (Edelgaszustand) zu erreichen. Das ist energetisch günstig.</p>
+<div class="tw"><table><tr><th>Partner</th><th>Bindung</th><th>ergibt</th></tr>
+<tr><td>Metall + Nichtmetall</td><td><b>Ionenbindung</b>: Elektronen werden übertragen</td><td>Ionengitter (NaCl)</td></tr>
+<tr><td>Nichtmetall + Nichtmetall</td><td><b>Atombindung</b> (kovalent): gemeinsame Elektronenpaare</td><td>Moleküle (H₂O), Atomgitter</td></tr>
+<tr><td>Metall + Metall</td><td><b>Metallbindung</b>: Atomrümpfe im „Elektronengas“</td><td>Metallgitter</td></tr></table></div>
+<p><b>Hauptvalenzkräfte</b> bauen Moleküle und Gitter auf: Atom-, Ionen- und Metallbindung.<br><b>Nebenvalenzkräfte</b> wirken zwischen Molekülen und sind schwächer.</p>
+<div class="tw"><table><tr><th>ΔEN</th><th>Bindungsart</th></tr><tr><td>&lt; 0,5</td><td>unpolare Atombindung</td></tr><tr><td>0,5 – 1,7</td><td>polare Atombindung</td></tr><tr><td>&gt; 1,7</td><td>Ionenbindung</td></tr></table></div>
+</article>
+
+<article class="note" id="n-atomb"><h3><i>11</i>Atombindung und Strukturformel</h3>
+<p>Zwei halb besetzte Atomorbitale (AO) überlappen zu einem doppelt besetzten <b>Molekülorbital</b> (MO). Das gemeinsame Paar ist ein <b>bindendes Elektronenpaar</b>. Paare, die nur einem Atom gehören, heißen <b>freie (nicht bindende) Elektronenpaare</b>.</p>
+<div class="lw" id="lewisNotes"></div>
+<ul><li><b>Summenformel:</b> welche Atome wie oft (H₂O)</li><li><b>Strukturformel:</b> wie sie verbunden sind, mit allen Paaren</li>
+<li>Einfach- (H–H), Doppel- (O=C=O) und Dreifachbindung (N≡N)</li></ul>
+<p><b>Grenze des Modells:</b> Nach 2s² 2p² hätte C nur 2 ungepaarte Elektronen und müsste CH₂ bilden. Kohlenstoff bildet aber 4 Bindungen (CH₄). Das erklärt die Hybridisierung.</p>
+</article>
+
+<article class="note" id="n-polar"><h3><i>12</i>Polar oder unpolar? Dipolmoleküle</h3>
+<p>Ein <b>Dipol</b> hat einen teilweise positiven (δ+) und einen teilweise negativen Teil (δ−). Das stärker elektronegative Atom bekommt δ−.</p>
+<ol><li><b>Eine Atomsorte</b> (Cl₂, N₂): ΔEN = 0, also unpolar.</li>
+<li><b>Zwei oder mehr Atomsorten:</b> ΔEN prüfen. Bei mehratomigen Molekülen Aufbau und freie Elektronenpaare am Zentralatom ansehen.</li>
+<li><b>Fallen die Ladungsschwerpunkte zusammen?</b> Ja: unpolar, die Dipole heben sich auf. Nein: polar (Dipol).</li></ol>
+<div class="key">CO₂ hat polare Bindungen, ist aber linear und symmetrisch, also <b>unpolar</b>. H₂O ist wegen der 2 freien Elektronenpaare am O gewinkelt, also <b>polar</b>.</div>
+<p>Polar: H₂O, NH₃, HCl, HCN, SO₂. Unpolar: CO₂, CH₄, CCl₄, Cl₂, N₂, SO₃.</p>
+</article>
+
+<article class="note" id="n-neben"><h3><i>13</i>Nebenvalenzkräfte (zwischen Molekülen)</h3>
+<ul><li><b>Van-der-Waals-Kräfte:</b> Elektronen verschieben sich kurz auf eine Seite. Es entsteht ein spontaner Dipol, der beim Nachbarn einen <b>induzierten Dipol</b> erzeugt. Sie wirken auch zwischen unpolaren Molekülen (I₂, CH₄), sind am schwächsten und werden mit der Molekülgröße stärker.</li>
+<li><b>Dipol-Dipol-Wechselwirkung:</b> δ+ eines Dipolmoleküls zieht δ− des nächsten an (HCl).</li>
+<li><b>Wasserstoffbrücken:</b> Ein H, das an F, O oder N gebunden ist (stark δ+), zieht das freie Elektronenpaar eines F-, O- oder N-Atoms im Nachbarmolekül an. Sie sind am stärksten und der Grund für den hohen Siedepunkt von Wasser.</li></ul>
+<p>Stärke: Wasserstoffbrücken &gt; Dipol-Dipol &gt; Van-der-Waals</p>
+</article>
+
+<article class="note" id="n-hybrid"><h3><i>14</i>Hybridisierung, Kohlenwasserstoffe, Isomere</h3>
+<p><b>sp³-Hybridisierung:</b> Das 2s-Orbital und die drei 2p-Orbitale mischen sich zu <b>4 gleichwertigen sp³-Hybridorbitalen</b>, die je einfach besetzt sind. C: 1s² 2(sp³)⁴, also 4 Bindungen in Tetraederform mit 109,5°. Ausnahme in der 2. Periode: Bor (nur 3 VE).</p>
+<div class="tw"><table><tr><th>Gruppe</th><th>Bindung</th><th>Formel</th><th>Endung</th></tr>
+<tr><td>Alkane</td><td>nur Einfachbindungen</td><td>CₙH₂ₙ₊₂</td><td>-an (Methan, Ethan, Propan, Butan)</td></tr>
+<tr><td>Alkene</td><td>eine Doppelbindung</td><td>CₙH₂ₙ</td><td>-en (Ethen, Propen)</td></tr>
+<tr><td>Alkine</td><td>eine Dreifachbindung</td><td>CₙH₂ₙ₋₂</td><td>-in (Ethin)</td></tr>
+<tr><td>Cycloalkane</td><td>ringförmig, Einfachbindungen</td><td>CₙH₂ₙ</td><td>Cyclo-…an</td></tr></table></div>
+<div class="key"><b>Isomere:</b> gleiche Summenformel, aber verschiedene Strukturformeln. Beispiel C₄H₁₀: Butan (Kette) und Methylpropan (verzweigt). C₅H₁₀ hat sogar mehrere Alkene und Cycloalkane.</div>
+</article>
+
+</div></div></section>
+
+<style>
+.fc-wrap{display:grid;grid-template-columns:minmax(0,1fr);gap:16px;max-width:720px;margin:0 auto}
+.fc{perspective:1200px;cursor:pointer;min-height:300px}
+.fc-in{position:relative;width:100%;min-height:300px;transition:transform .5s;transform-style:preserve-3d}
+.fc.flip .fc-in{transform:rotateY(180deg)}
+.fc-f,.fc-b{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:22px;padding:28px;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.fc-f{background:var(--band);color:#fff}
+.fc-f b{font:800 clamp(22px,3.6vw,30px)/1.2 "Red Hat Display",sans-serif;text-wrap:balance}
+.fc-b{background:var(--pan);border:2px solid var(--acc2);transform:rotateY(180deg);font-size:17px;overflow:auto}
+.fc small{position:absolute;top:14px;left:18px;font-size:13px;opacity:.75}
+.fc-f .tap{position:absolute;bottom:14px;font-size:13px;opacity:.7}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--acc2);width:0;transition:width .3s}
+.fc-ctl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+</style>
+<section class="view band" id="v-karten"><div class="wrap">
+<h2>Karteikarten</h2>
+<p style="color:var(--mut);margin-top:0">Tippe auf die Karte zum Umdrehen. „Gewusst“ merkt sich die Karte, „Nochmal“ legt sie wieder in den Stapel.</p>
+<div class="chips" id="fcTopics"></div>
+<div class="fc-wrap">
+  <div class="row" style="justify-content:space-between"><span id="fcPos" class="mono">–</span>
+    <label class="row" style="gap:6px;font-size:15px"><input type="checkbox" id="fcOnly" style="width:20px;height:20px"> nur noch nicht gewusste</label>
+    <button class="btn" id="fcShuf">Mischen</button></div>
+  <div class="bar"><i id="fcBar"></i></div>
+  <div class="fc" id="fc" tabindex="0" role="button" aria-label="Karte umdrehen"><div class="fc-in"><div class="fc-f"><small id="fcT1"></small><b id="fcQ"></b><span class="tap">tippen zum Umdrehen</span></div><div class="fc-b"><small id="fcT2"></small><div id="fcA"></div></div></div></div>
+  <div class="fc-ctl"><button class="btn" id="fcNo">Nochmal</button><button class="btn sec" id="fcYes">Gewusst ✓</button></div>
+  <button class="btn" id="fcReset" style="justify-self:center">Fortschritt zurücksetzen</button>
+</div>
+</div></section>
+
+<style>
+.qz{max-width:760px;margin:0 auto}
+.opts{display:grid;gap:10px;margin:16px 0}
+.opt{text-align:left;min-height:52px;padding:12px 16px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:16px}
+.opt:hover:not(:disabled){border-color:var(--acc2)}
+.opt.r{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--bg))}
+.opt.w{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--bg))}
+.qtop{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font-size:14px}
+.qq{font:700 clamp(20px,3vw,24px)/1.3 "Red Hat Display",sans-serif;margin:8px 0 0}
+.big{font:800 clamp(48px,9vw,72px)/1 "Red Hat Display",sans-serif;color:var(--acc)}
+</style>
+<section class="view band" id="v-quiz"><div class="wrap"><div class="qz">
+<h2>Quiz</h2>
+<div class="panel" id="qBox"></div>
+</div></div></section>
+
+<style>
+.sub{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
+.tr{display:none}.tr.on{display:block}
+.trg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:start}
+@media(max-width:760px){.trg{grid-template-columns:1fr}}
+.el{display:flex;gap:16px;align-items:center;margin-bottom:12px}
+.elt{width:86px;height:86px;flex:none;border-radius:14px;background:var(--band);color:#fff;display:grid;place-items:center;position:relative}
+.elt b{font:800 34px/1 "Red Hat Display"}.elt span{position:absolute;top:6px;left:8px;font-size:13px}
+.fb{margin-top:12px;min-height:24px}
+.prev{font-family:"Red Hat Mono",monospace;color:var(--mut);font-size:15px;min-height:22px;overflow-wrap:anywhere}
+.ks{display:grid;grid-template-columns:auto auto auto;gap:6px 18px;justify-content:start;align-items:end;overflow-x:auto;padding:6px 0}
+.kr{display:flex;flex-direction:column;align-items:flex-start}
+.kr span{font:500 13px "Red Hat Mono",monospace;color:var(--mut)}
+.kb{display:flex;gap:3px}
+.box{width:40px;height:44px;border:2px solid var(--ink);border-width:0 0 2.5px;background:color-mix(in srgb,var(--acc2) 8%,transparent);border-radius:6px 6px 0 0;font:700 21px/1 "Red Hat Text";cursor:pointer;padding:0;letter-spacing:-2px}
+.box.g{border-color:var(--ok)}.box.x{border-color:var(--bad)}
+.eaxis{display:flex;gap:10px}.eaxis>i{width:3px;background:var(--ink);border-radius:3px;position:relative}.eaxis>i::before{content:"E";position:absolute;top:-24px;left:-4px;font:700 15px "Red Hat Display";font-style:normal}
+canvas.pad{width:100%;height:300px;background:var(--bg);border:2px dashed var(--line);border-radius:14px;touch-action:none;display:block}
+.sol{min-height:120px;display:grid;place-items:center;background:var(--bg);border-radius:14px;border:1px solid var(--line);padding:12px;color:var(--ink)}
+.sol .lew{height:150px}
+.qs{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px 12px;align-items:center;margin-top:12px}
+.seg{display:flex;gap:8px;flex-wrap:wrap}
+.seg .btn[aria-pressed=true]{background:var(--band);color:#fff;border-color:var(--band)}
+.work{background:var(--bg);border-radius:12px;padding:10px 12px;margin-top:10px;border:1px solid var(--line);font-family:"Red Hat Mono",monospace;font-size:15px;overflow-wrap:anywhere}
+</style>
+<section class="view band" id="v-ueben"><div class="wrap">
+<h2>Übungen</h2>
+<div class="sub" id="trTabs">
+  <button class="chip" data-t="konfig">Elektronenkonfiguration</button>
+  <button class="chip" data-t="kasten">Kästchenschema</button>
+  <button class="chip" data-t="struktur">Strukturformeln</button>
+  <button class="chip" data-t="mol">Mol-Rechnen</button>
+  <button class="chip" data-t="den">ΔEN und Bindungsart</button>
+</div>
+
+<div class="tr" id="t-konfig"><div class="trg">
+ <div class="panel">
+  <h3>Stundenwiederholung: Konfiguration</h3>
+  <div class="el"><div class="elt"><span id="kZ"></span><b id="kS"></b></div><div><b id="kN" style="font-size:20px"></b><br><span style="color:var(--mut)">Notiere die Elektronenkonfiguration ausgeschrieben und verkürzt.</span></div></div>
+  <label for="kIn1">Ausgeschrieben</label><input type="text" id="kIn1" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="z. B. 1s2 2s2 2p6">
+  <div class="prev" id="kP1"></div>
+  <label for="kIn2">Verkürzt</label><input type="text" id="kIn2" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="z. B. [Ne] 3s2 3p4">
+  <div class="prev" id="kP2"></div>
+  <div class="row" style="margin-top:12px"><button class="btn pri" id="kChk">Prüfen</button><button class="btn" id="kSol">Lösung</button><button class="btn" id="kNew">Neues Element</button></div>
+  <div class="fb" id="kFb"></div>
+ </div>
+ <div class="panel"><h3>So geht's</h3>
+  <p>Schreib die Zahlen einfach normal, mit Leerzeichen dazwischen: <span class="mono">1s2 2s2 2p6 3s1</span>. Hochzahlen werden automatisch angezeigt. Die Reihenfolge 4s vor 3d (Besetzungsreihenfolge) wird genauso akzeptiert wie 3d vor 4s.</p>
+  <p class="cfg">1s → 2s → 2p → 3s → 3p → 4s → 3d → 4p → 5s → 4d → 5p → 6s → 4f → 5d → 6p</p>
+  <p>Edelgase für die Klammer: [He] 2, [Ne] 10, [Ar] 18, [Kr] 36, [Xe] 54</p>
+  <label for="kPick">Bestimmtes Element üben</label>
+  <select id="kPick" class="btn" style="width:100%;font-weight:500"></select>
+ </div>
+</div></div>
+
+<div class="tr" id="t-kasten"><div class="trg">
+ <div class="panel">
+  <h3>Energieniveauschema ausfüllen</h3>
+  <div class="el"><div class="elt"><span id="bZ"></span><b id="bS"></b></div><div><b id="bN" style="font-size:20px"></b><br><span style="color:var(--mut)">Tippe auf ein Kästchen: leer → ↑ → ↑↓ → leer</span></div></div>
+  <div class="eaxis"><i></i><div class="ks" id="bGrid"></div></div>
+  <div class="row" style="margin-top:12px"><button class="btn pri" id="bChk">Prüfen</button><button class="btn" id="bSol">Lösung</button><button class="btn" id="bClr">Leeren</button><button class="btn" id="bNew">Neues Element</button></div>
+  <div class="fb" id="bFb"></div>
+ </div>
+ <div class="panel"><h3>Worauf achten?</h3>
+  <ul><li>Unten fängst du an: 1s, dann 2s, 2p, … (Energieprinzip).</li><li>Höchstens 2 Pfeile pro Kästchen, und die zeigen in verschiedene Richtungen (Pauli).</li><li>Bei p und d zuerst jedes Kästchen mit einem ↑ füllen, dann paaren (Hund).</li><li>4s liegt unter 3d und wird zuerst besetzt.</li><li>Ausnahmen Cr und Cu: 4s¹ 3d⁵ und 4s¹ 3d¹⁰</li></ul>
+  <label for="bPick">Bestimmtes Element üben</label>
+  <select id="bPick" class="btn" style="width:100%;font-weight:500"></select>
+ </div>
+</div></div>
+
+<div class="tr" id="t-struktur"><div class="trg">
+ <div class="panel">
+  <h3 id="sT">Strukturformel</h3>
+  <p style="margin-top:0;color:var(--mut)">Zeichne die Lewis-Strukturformel mit allen bindenden und freien Elektronenpaaren, mit dem Finger oder der Maus. Dann vergleiche mit der Lösung.</p>
+  <canvas class="pad" id="pad" aria-label="Zeichenfläche"></canvas>
+  <div class="row" style="margin-top:10px"><button class="btn" id="pClr">Löschen</button><button class="btn" id="sNew">Neues Molekül</button><select id="sPick" class="btn" style="font-weight:500"></select></div>
+ </div>
+ <div class="panel">
+  <div class="qs"><label for="sB">Bindende Elektronenpaare</label><input type="number" id="sB" inputmode="numeric" min="0">
+  <label for="sF">Freie Elektronenpaare (gesamt)</label><input type="number" id="sF" inputmode="numeric" min="0"></div>
+  <p style="margin:12px 0 6px">Polar oder unpolar?</p>
+  <div class="seg" id="sPol"><button class="btn" data-p="1" aria-pressed="false">polar (Dipol)</button><button class="btn" data-p="0" aria-pressed="false">unpolar</button></div>
+  <div class="row" style="margin-top:12px"><button class="btn pri" id="sChk">Prüfen und Lösung zeigen</button></div>
+  <div class="fb" id="sFb"></div>
+  <div class="sol" id="sSol"><span style="color:var(--mut)">Die Lösung erscheint hier.</span></div>
+ </div>
+</div></div>
+
+<div class="tr" id="t-mol"><div class="trg">
+ <div class="panel">
+  <h3>Mol-Rechnen</h3>
+  <p class="qq" id="mQ" style="margin-bottom:12px"></p>
+  <label for="mIn">Ergebnis in <b id="mU"></b></label>
+  <input type="text" id="mIn" inputmode="decimal" autocomplete="off" placeholder="z. B. 2,5 oder 3,011·10^23">
+  <div class="row" style="margin-top:12px"><button class="btn pri" id="mChk">Prüfen</button><button class="btn" id="mSol">Lösungsweg</button><button class="btn" id="mNew">Neue Aufgabe</button></div>
+  <div class="fb" id="mFb"></div>
+ </div>
+ <div class="panel"><h3>Formeln</h3>
+  <p class="cfg" style="font-size:18px">n = m / M<br>m = n · M<br>N = n · 6,022 · 10²³</p>
+  <p>Atommassen gerundet wie im Unterricht: H 1 · C 12 · N 14 · O 16 · Na 23 · Mg 24 · Al 27 · S 32 · Cl 35,5 · K 39 · Ca 40 · Fe 56</p>
+  <p>Große Zahlen tippst du als <span class="mono">3,011·10^23</span> oder <span class="mono">3,011e23</span>. Abweichungen bis 1,5 % durch Runden zählen als richtig.</p>
+ </div>
+</div></div>
+
+<div class="tr" id="t-den"><div class="trg">
+ <div class="panel">
+  <h3>Welche Bindung liegt vor?</h3>
+  <p class="qq" id="dQ"></p>
+  <p id="dE" class="mono" style="color:var(--mut)"></p>
+  <div class="seg" id="dOpt" style="margin-top:12px"><button class="btn" data-c="0">unpolare Atombindung</button><button class="btn" data-c="1">polare Atombindung</button><button class="btn" data-c="2">Ionenbindung</button></div>
+  <div class="fb" id="dFb"></div>
+  <button class="btn" id="dNew" style="margin-top:10px">Nächstes Paar</button>
+ </div>
+ <div class="panel"><h3>Regel</h3>
+  <p>ΔEN = größere EN − kleinere EN</p>
+  <div class="tw"><table><tr><td>&lt; 0,5</td><td>unpolare Atombindung</td></tr><tr><td>0,5 – 1,7</td><td>polare Atombindung</td></tr><tr><td>&gt; 1,7</td><td>Ionenbindung</td></tr></table></div>
+  <p style="font-size:14px;color:var(--mut)">EN-Werte nach Pauling. Dein Schul-PSE kann leicht andere Werte haben, die Einteilung bleibt aber gleich.</p>
+ </div>
+</div></div>
+</div></section>
+
+<style>
+.pse-sc{overflow-x:auto;padding-bottom:6px}
+.pse{display:grid;grid-template-columns:repeat(18,minmax(34px,1fr));gap:3px;min-width:660px}
+.tile{aspect-ratio:1/1.1;border:0;border-radius:6px;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;color:#0e1630;font:700 16px/1 "Red Hat Display"}
+.tile small{font:500 10px "Red Hat Text";opacity:.8}
+.tile.sel{outline:3px solid var(--acc);outline-offset:1px}
+.c-alk{background:#ffc2d4}.c-erd{background:#ffe0b3}.c-ueb{background:#cfdaff}.c-met{background:#ddd6f3}.c-hm{background:#c6eedd}.c-nm{background:#fff1a6}.c-hal{background:#a8ebe1}.c-edel{background:#e2d4ff}.c-la{background:var(--pan);color:var(--mut);font-size:11px}
+.pdet{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:start;margin-top:18px}
+.bigt{width:130px;height:140px;border-radius:16px;display:flex;flex-direction:column;justify-content:center;align-items:center;color:#0e1630;position:relative}
+.bigt b{font:800 52px/1 "Red Hat Display"}.bigt .z{position:absolute;top:8px;left:10px;font-weight:700}.bigt .m{position:absolute;bottom:8px;font-size:13px}.bigt .e{position:absolute;top:8px;right:10px;font-size:13px}
+.leg{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:14px;margin:10px 0}.leg i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:5px}
+@media(max-width:600px){.pdet{grid-template-columns:1fr}}
+</style>
+<section class="view band" id="v-pse"><div class="wrap">
+<h2>Periodensystem zum Antippen</h2>
+<div class="row" style="margin-bottom:6px"><div class="seg" id="pMode"><button class="btn" data-m="cat" aria-pressed="true">Elementgruppen</button><button class="btn" data-m="en" aria-pressed="false">Elektronegativität</button></div></div>
+<div class="leg" id="pLeg"></div>
+<div class="pse-sc"><div class="pse" id="pse"></div></div>
+<div class="pdet panel" id="pDet"></div>
+</div></section>
+</main>
+<footer class="band" style="background:var(--band);color:#c9d3f0;font-size:14px"><div class="wrap">Erstellt aus deinen Heftseiten (16.9. bis 12.11.) und den Buchseiten 5–34. Der Lernfortschritt bleibt nur in diesem Browser gespeichert. Viel Erfolg am Freitag!</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const SUPD='⁰¹²³⁴⁵⁶⁷⁸⁹';const sup=n=>String(n).split('').map(d=>SUPD[d]).join('');
+const fx=(x,d=2)=>String(Number(x.toFixed(d))).replace('.',',');
+const sci=x=>{const e=Math.floor(Math.log10(x));return fx(x/10**e,3)+'·10'+sup(e)};
+let S={known:{},quiz:0,solved:0};
+try{S=Object.assign(S,JSON.parse(localStorage.getItem('chem7-lern'))||{})}catch(e){}
+const save=()=>{try{localStorage.setItem('chem7-lern',JSON.stringify(S))}catch(e){}stats()};
+const win=()=>{S.solved++;save()};
+
+/* countdown */
+const T=new Date(2026,11,11),n0=new Date(),d0=new Date(n0.getFullYear(),n0.getMonth(),n0.getDate());
+const dd=Math.round((T-d0)/864e5);
+$('#cd').textContent=dd>1?dd+' Tage':dd==1?'Morgen':dd==0?'Heute':'Vorbei';
+$('#cdt').textContent=dd>1?'bis zum Test':dd>=0?'ist der Test':'– der Test ist geschrieben';
+
+/* elements */
+const SY=('H He Li Be B C N O F Ne Na Mg Al Si P S Cl Ar K Ca Sc Ti V Cr Mn Fe Co Ni Cu Zn Ga Ge As Se Br Kr Rb Sr Y Zr Nb Mo Tc Ru Rh Pd Ag Cd In Sn Sb Te I Xe Cs Ba Hf Ta W Re Os Ir Pt Au Hg Tl Pb Bi Po At Rn').split(' ');
+const NM='Wasserstoff|Helium|Lithium|Beryllium|Bor|Kohlenstoff|Stickstoff|Sauerstoff|Fluor|Neon|Natrium|Magnesium|Aluminium|Silicium|Phosphor|Schwefel|Chlor|Argon|Kalium|Calcium|Scandium|Titan|Vanadium|Chrom|Mangan|Eisen|Cobalt|Nickel|Kupfer|Zink|Gallium|Germanium|Arsen|Selen|Brom|Krypton|Rubidium|Strontium|Yttrium|Zirconium|Niob|Molybdän|Technetium|Ruthenium|Rhodium|Palladium|Silber|Cadmium|Indium|Zinn|Antimon|Tellur|Iod|Xenon|Caesium|Barium|Hafnium|Tantal|Wolfram|Rhenium|Osmium|Iridium|Platin|Gold|Quecksilber|Thallium|Blei|Bismut|Polonium|Astat|Radon'.split('|');
+const MA=[1.008,4.003,6.94,9.012,10.81,12.01,14.01,16.00,19.00,20.18,22.99,24.31,26.98,28.09,30.97,32.06,35.45,39.95,39.10,40.08,44.96,47.87,50.94,52.00,54.94,55.85,58.93,58.69,63.55,65.38,69.72,72.63,74.92,78.97,79.90,83.80,85.47,87.62,88.91,91.22,92.91,95.95,98,101.1,102.9,106.4,107.9,112.4,114.8,118.7,121.8,127.6,126.9,131.3,132.9,137.3,178.5,180.9,183.8,186.2,190.2,192.2,195.1,197.0,200.6,204.4,207.2,209.0,209,210,222];
+const EN=[2.2,0,.98,1.57,2.04,2.55,3.04,3.44,3.98,0,.93,1.31,1.61,1.9,2.19,2.58,3.16,0,.82,1,1.36,1.54,1.63,1.66,1.55,1.83,1.88,1.91,1.9,1.65,1.81,2.01,2.18,2.55,2.96,3,.82,.95,1.22,1.33,1.6,2.16,1.9,2.2,2.28,2.2,1.93,1.69,1.78,1.96,2.05,2.1,2.66,2.6,.79,.89,1.3,1.5,2.36,1.9,2.2,2.2,2.28,2.54,2,1.62,2.33,2.02,2,2.2,0];
+const EL=SY.map((s,i)=>({z:i<56?i+1:i+16,s,n:NM[i],m:MA[i],en:EN[i]||null}));
+const byZ={};EL.forEach(e=>byZ[e.z]=e);
+const ORD=['1s','2s','2p','3s','3p','4s','3d','4p','5s','4d','5p','6s','4f','5d','6p'],CAP={s:2,p:6,d:10,f:14};
+const EXC={24:{'4s':1,'3d':5},29:{'4s':1,'3d':10},41:{'5s':1,'4d':4},42:{'5s':1,'4d':5},44:{'5s':1,'4d':7},45:{'5s':1,'4d':8},46:{'5s':0,'4d':10},47:{'5s':1,'4d':10},78:{'6s':1,'5d':9},79:{'6s':1,'5d':10}};
+const NG={2:'He',10:'Ne',18:'Ar',36:'Kr',54:'Xe',86:'Rn'};
+function cfg(z){let r=z,o=[];for(const l of ORD){if(r<=0)break;const c=Math.min(CAP[l[1]],r);o.push([l,c]);r-=c}
+ const ex=EXC[z];if(ex){for(const k in ex){const i=o.findIndex(x=>x[0]==k);if(i>=0)o[i][1]=ex[k];else o.push([k,ex[k]])}o=o.filter(x=>x[1]>0)}return o}
+const fmt=a=>a.map(([l,c])=>l+sup(c)).join(' ');
+const coreOf=z=>[54,36,18,10,2].find(g=>g<z);
+function short(z){const c=coreOf(z);if(!c)return fmt(cfg(z));const cm=Object.fromEntries(cfg(c));return '['+NG[c]+'] '+fmt(cfg(z).filter(([l,n])=>cm[l]!==n).map(([l,n])=>[l,n-(cm[l]||0)]))}
+const toMap=a=>Object.fromEntries(a);
+function parseCfg(str){str=str.replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹]/g,c=>SUPD.indexOf(c));const map={};let core=null;
+ const m=str.match(/\[\s*([a-z]{1,2})\s*\]/i);
+ if(m){const z=+Object.keys(NG).find(k=>NG[k].toLowerCase()==m[1].toLowerCase());if(z){core=z;cfg(z).forEach(([l,n])=>map[l]=n)}else core=-1;str=str.replace(m[0],' ')}
+ const re=/([1-7])\s*(?:([sp])\s*(\d)|([df])\s*(1[0-4]|\d))/gi;let x,found=0;
+ while((x=re.exec(str))){const l=x[1]+(x[2]||x[4]).toLowerCase();map[l]=(map[l]||0)+ +(x[3]||x[5]);found++}
+ return{map,core,found}}
+function compare(z,inp){const exp=toMap(cfg(z)),keys=new Set([...Object.keys(exp),...Object.keys(inp.map)]);const wrong=[];
+ for(const k of keys){if((exp[k]||0)!==(inp.map[k]||0))wrong.push(k)}return wrong.sort((a,b)=>ORD.indexOf(a)-ORD.indexOf(b))}
+const prettyIn=s=>s.replace(/([spdf])(\d{1,2})/gi,(a,l,n)=>l+sup(n));
+
+/* tabs + hash */
+const VIEWS=['lernen','karten','quiz','ueben','pse'];
+function show(v){if(!VIEWS.includes(v))v='lernen';$$('.view').forEach(x=>x.classList.toggle('on',x.id=='v-'+v));$$('nav.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v==v))}
+$$('nav.tabs button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.v;show(b.dataset.v);$('nav.tabs').scrollIntoView({block:'start'})});
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+show(location.hash.slice(1));
+
+/* note jump chips */
+$('#jump').innerHTML=$$('.note').map(n=>`<button class="chip" data-id="${n.id}">${n.querySelector('h3').lastChild.textContent.split(':')[0]}</button>`).join('');
+$$('#jump .chip').forEach(c=>c.onclick=()=>document.getElementById(c.dataset.id).scrollIntoView({behavior:'smooth'}));
+
+/* Lewis renderer */
+const COL={O:'#e0115f',N:'#2f6fe0',Cl:'#0b8f81',F:'#0b8f81',S:'#c98a00',H:'var(--mut)'};
+function lewis(m){const k=58,p=36,xs=m.a.map(a=>a[1]*k),ys=m.a.map(a=>a[2]*k);
+ const x0=Math.min(...xs)-p,y0=Math.min(...ys)-p,w=Math.max(...xs)+p-x0,h=Math.max(...ys)+p-y0;const R=i=>m.a[i][0].length>1?20:15;let g='';
+ for(const [i,j,o] of (m.b||[])){const dx=xs[j]-xs[i],dy=ys[j]-ys[i],L=Math.hypot(dx,dy),ux=dx/L,uy=dy/L,nx=-uy,ny=ux;
+  for(const d of (o==1?[0]:o==2?[-4.5,4.5]:[-7,0,7]))g+=`<line x1="${xs[i]+ux*R(i)+nx*d}" y1="${ys[i]+uy*R(i)+ny*d}" x2="${xs[j]-ux*R(j)+nx*d}" y2="${ys[j]-uy*R(j)+ny*d}"/>`}
+ m.a.forEach((a,i)=>{const r=R(i)+1;(a[3]||[]).forEach(t=>{const q=t*Math.PI/180,cx=xs[i]+Math.cos(q)*r,cy=ys[i]+Math.sin(q)*r,tx=-Math.sin(q)*7,ty=Math.cos(q)*7;g+=`<line x1="${cx+tx}" y1="${cy+ty}" x2="${cx-tx}" y2="${cy-ty}"/>`});
+  (a[4]||[]).forEach(t=>{const q=t*Math.PI/180;g+=`<circle cx="${xs[i]+Math.cos(q)*r}" cy="${ys[i]+Math.sin(q)*r}" r="2.8" fill="currentColor" stroke="none"/>`});
+  g+=`<text x="${xs[i]}" y="${ys[i]}" text-anchor="middle" dominant-baseline="central" fill="${COL[a[0]]||'currentColor'}">${a[0]}</text>`});
+ return `<svg class="lew" viewBox="${x0} ${y0} ${w} ${h}" role="img" aria-label="${m.n||''}">${g}</svg>`}
+const MOL=[
+{f:'H₂O',n:'Wasser',a:[['O',0,0,[225,315]],['H',-.8,.65],['H',.8,.65]],b:[[0,1,1],[0,2,1]],p:1,w:'Gewinkelt durch 2 freie Elektronenpaare am O, ΔEN(O–H) = 1,24. Die Ladungsschwerpunkte fallen nicht zusammen, also Dipol (O δ−, H δ+).'},
+{f:'NH₃',n:'Ammoniak',a:[['N',0,0,[270]],['H',-1,.45],['H',1,.45],['H',0,1.05]],b:[[0,1,1],[0,2,1],[0,3,1]],p:1,w:'Pyramidenform mit 1 freien Elektronenpaar am N, polare N–H-Bindungen. Das Molekül ist ein Dipol.'},
+{f:'CH₄',n:'Methan',a:[['C',0,0],['H',1,0],['H',-1,0],['H',0,1],['H',0,-1]],b:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]],p:0,w:'ΔEN(C–H) = 0,35, also kaum polar. Dazu ist die Tetraederform symmetrisch: unpolar.'},
+{f:'CO₂',n:'Kohlenstoffdioxid',a:[['O',-1.25,0,[120,240]],['C',0,0],['O',1.25,0,[60,300]]],b:[[0,1,2],[1,2,2]],p:0,w:'Die C=O-Bindungen sind polar, aber das Molekül ist linear. Die Dipole heben sich auf: unpolar.'},
+{f:'HCl',n:'Chlorwasserstoff',a:[['H',-1.1,0],['Cl',0,0,[0,90,270]]],b:[[0,1,1]],p:1,w:'Zweiatomig mit ΔEN = 0,96: polar, Cl δ−, H δ+.'},
+{f:'Cl₂',n:'Chlor',a:[['Cl',0,0,[180,90,270]],['Cl',1.3,0,[0,90,270]]],b:[[0,1,1]],p:0,w:'Nur eine Atomsorte, ΔEN = 0: unpolar.'},
+{f:'N₂',n:'Stickstoff',a:[['N',0,0,[180]],['N',1.25,0,[0]]],b:[[0,1,3]],p:0,w:'Dreifachbindung, eine Atomsorte: unpolar.'},
+{f:'O₂',n:'Sauerstoff',a:[['O',0,0,[120,240]],['O',1.25,0,[60,300]]],b:[[0,1,2]],p:0,w:'Doppelbindung, eine Atomsorte: unpolar.'},
+{f:'HCN',n:'Blausäure',a:[['H',-1.1,0],['C',0,0],['N',1.25,0,[0]]],b:[[0,1,1],[1,2,3]],p:1,w:'Linear, aber die Enden sind verschieden (H gegen N). N zieht stark an: polar.'},
+{f:'SO₂',n:'Schwefeldioxid',a:[['S',0,0,[270]],['O',-1.05,.7,[100,190]],['O',1.05,.7,[80,350]]],b:[[0,1,2],[0,2,2]],p:1,w:'Gewinkelt durch das freie Elektronenpaar am S: polar. S als Element der 3. Periode darf mehr als 8 Elektronen haben.'},
+{f:'SO₃',n:'Schwefeltrioxid',a:[['S',0,0],['O',0,-1.2,[225,315]],['O',-1.05,.65,[100,195]],['O',1.05,.65,[80,345]]],b:[[0,1,2],[0,2,2],[0,3,2]],p:0,w:'Eben und dreieckig-symmetrisch ohne freies Paar am S: Die Dipole heben sich auf, also unpolar.'},
+{f:'CH₂O',n:'Methanal (Formaldehyd)',a:[['C',0,0],['O',0,-1.25,[225,315]],['H',-.95,.6],['H',.95,.6]],b:[[0,1,2],[0,2,1],[0,3,1]],p:1,w:'Die C=O-Gruppe zieht Elektronen zum O, das Molekül ist nicht symmetrisch: polar.'},
+{f:'C₂H₄',n:'Ethen',a:[['C',-.6,0],['C',.6,0],['H',-1.3,-.7],['H',-1.3,.7],['H',1.3,-.7],['H',1.3,.7]],b:[[0,1,2],[0,2,1],[0,3,1],[1,4,1],[1,5,1]],p:0,w:'Kohlenwasserstoff mit C=C-Doppelbindung (Alken), symmetrisch: unpolar.'},
+{f:'C₂H₂',n:'Ethin',a:[['H',-1.9,0],['C',-.6,0],['C',.6,0],['H',1.9,0]],b:[[0,1,1],[1,2,3],[2,3,1]],p:0,w:'Alkin mit Dreifachbindung, linear und symmetrisch: unpolar.'},
+{f:'CCl₄',n:'Tetrachlormethan',a:[['C',0,0],['Cl',1.25,0,[0,90,270]],['Cl',-1.25,0,[180,90,270]],['Cl',0,1.25,[90,0,180]],['Cl',0,-1.25,[270,0,180]]],b:[[0,1,1],[0,2,1],[0,3,1],[0,4,1]],p:0,w:'Polare C–Cl-Bindungen, aber Tetraeder-symmetrisch: Die Dipole heben sich auf, also unpolar.'},
+{f:'CH₃OH',n:'Methanol',a:[['C',0,0],['H',-1,0],['H',0,-1],['H',0,1],['O',1.2,0,[105,285]],['H',2.05,.55]],b:[[0,1,1],[0,2,1],[0,3,1],[0,4,1],[4,5,1]],p:1,w:'Die O–H-Gruppe ist stark polar und bildet Wasserstoffbrücken: polar.'},
+{f:'H₂CO₃',n:'Kohlensäure',a:[['C',0,0],['O',0,-1.25,[225,315]],['O',-1.05,.65,[90,250]],['O',1.05,.65,[90,290]],['H',-2,.65],['H',2,.65]],b:[[0,1,2],[0,2,1],[0,3,1],[2,4,1],[3,5,1]],p:1,w:'Polare O–H- und C=O-Bindungen, gewinkelte O–H-Gruppen: polar.'}];
+MOL.forEach(m=>{m.bp=m.b.reduce((s,x)=>s+x[2],0);m.lp=m.a.reduce((s,a)=>s+(a[3]||[]).length,0)});
+$('#lewisAtoms').innerHTML=[['C',[],[0,90,180,270]],['N',[180],[0,90,270]],['O',[180,270],[0,90]],['F',[180,270,90],[0]],['Ne',[0,90,180,270],[]]].map(([s,l,r])=>`<div class="lewbox">${lewis({a:[[s,0,0,l,r]]})}</div>`).join('');
+$('#lewisNotes').innerHTML=['H₂O','CO₂','N₂'].map(f=>{const m=MOL.find(x=>x.f==f);return `<div class="lewbox">${lewis(m)}<br>${m.f}: ${m.bp} bindende, ${m.lp} freie EP</div>`}).join('');
+
+/* flashcards */
+const TOP={a:'Atommodelle & Atombau',o:'Orbitale & Konfiguration',m:'Mol',p:'PSE & Gruppen',b:'Bindung'};
+const CARDS=[
+['a','Dalton-Modell (1803)','Kugelmodell: Atome sind unteilbare, massive Kugeln.'],
+['a','Thomson-Modell (1897)','Rosinenkuchenmodell: Atome sind teilbar, Elektronen sind in einer positiv geladenen Kugel verteilt.'],
+['a','Rutherford-Modell (1911)','Kern-Hülle-Modell: winziger, positiver Kern mit fast der ganzen Masse, Elektronen in der Hülle, das Atom ist fast leer. Das erste Modell mit Atomkern.'],
+['a','Bohr-Modell (1913)','Schalenmodell (Zwiebelmodell): Elektronen bewegen sich nur auf bestimmten Bahnen bzw. Energiestufen K, L, M, …'],
+['a','Schrödinger-Modell (1926)','Orbitalmodell (quantenmechanisch): Elektronenwolke. Man kennt nur die Aufenthaltswahrscheinlichkeit, je dichter die Wolke, desto wahrscheinlicher.'],
+['a','Streuversuch: Beobachtung?','Fast alle α-Teilchen gingen durch die Goldfolie, einige wurden stark abgelenkt, ganz wenige prallten zurück.'],
+['a','Streuversuch: Schlussfolgerung?','Das Atom ist fast leer. Masse und positive Ladung sitzen in einem winzigen Kern.'],
+['a','Was sind α-Teilchen?','Positiv geladene Heliumkerne (2 Protonen + 2 Neutronen).'],
+['a','Ordnungszahl Z','Anzahl der Protonen = Anzahl der Elektronen im neutralen Atom.'],
+['a','Massenzahl A','Protonen + Neutronen. Neutronen = A − Z (²³₁₁Na: 12 n).'],
+['a','Isotope','Atome eines Elements mit gleicher Protonenzahl, aber unterschiedlicher Neutronenzahl (¹²C, ¹³C, ¹⁴C).'],
+['a','Kation und Anion','Kation: positiv geladen, hat Elektronen abgegeben (Na⁺).<br>Anion: negativ geladen, hat Elektronen aufgenommen (Cl⁻).'],
+['a','Cl⁻: Protonen und Elektronen?','17 Protonen, 18 Elektronen, Ladung −1'],
+['a','Mg²⁺: Protonen und Elektronen?','12 Protonen, 10 Elektronen, Kation'],
+['a','Wie entsteht die Flammenfärbung?','Energie (Hitze) hebt ein Elektron auf eine höhere Schale (angeregter Zustand). Beim Zurückfallen wird die Energiedifferenz als Licht einer bestimmten Farbe frei. Jedes Element hat eigene Energiestufen und damit eine eigene Farbe.'],
+['a','Warum Kobaltglas bei der Flammenfärbung?','Es filtert das grelle gelbe Natriumlicht (Na ist fast immer als Verunreinigung dabei), dann sieht man die violette Kaliumflamme.'],
+['a','Flammenfarben Li, Na, K','Li karminrot, Na gelb, K violett'],
+['a','Max. Elektronen pro Schale?','2n²: K = 2, L = 8, M = 18, N = 32'],
+['a','Heisenberg\'sche Unschärferelation','Ort und Impuls eines Elektrons kann man nie gleichzeitig genau bestimmen, deshalb gibt es keine festen Bahnen.'],
+['o','Was ist ein Orbital?','Ein Raumbereich, in dem sich ein Elektron mit hoher Wahrscheinlichkeit aufhält. Es fasst max. 2 Elektronen.'],
+['o','Die 4 Quantenzahlen','n Hauptquantenzahl (Schale), l Nebenquantenzahl (Form s/p/d/f), m Magnetquantenzahl (Ausrichtung), s Spin (±½)'],
+['o','Anzahl Orbitale und Elektronen bei s, p, d, f','s: 1 Orbital / 2 e⁻<br>p: 3 / 6<br>d: 5 / 10<br>f: 7 / 14'],
+['o','Energieprinzip','Energieärmere Orbitale werden zuerst besetzt.'],
+['o','Pauli-Prinzip','Zwei Elektronen stimmen nie in allen 4 Quantenzahlen überein. Pro Orbital also max. 2 e⁻ mit verschiedenem Spin ↑↓.'],
+['o','Hund\'sche Regel','Energiegleiche Orbitale werden zuerst einzeln mit parallelem Spin besetzt, dann erst gepaart.'],
+['o','Besetzungsreihenfolge','1s 2s 2p 3s 3p 4s 3d 4p 5s 4d 5p 6s 4f 5d 6p'],
+['o','Elektronenkonfiguration Strontium','<span class="cfg">1s² 2s² 2p⁶ 3s² 3p⁶ 4s² 3d¹⁰ 4p⁶ 5s²<br>verkürzt: [Kr] 5s²</span>'],
+['o','Elektronenkonfiguration Chrom und warum?','<span class="cfg">[Ar] 4s¹ 3d⁵</span><br>Halb volle d-Orbitale sind stabiler.'],
+['o','Elektronenkonfiguration Kupfer und warum?','<span class="cfg">[Ar] 4s¹ 3d¹⁰</span><br>Volle d-Orbitale sind stabiler.'],
+['o','Verkürzte Schreibweise?','Das vorherige Edelgas in eckigen Klammern, dann nur die restlichen Elektronen. S: [Ne] 3s² 3p⁴'],
+['o','Valenzelektronen Haupt- und Nebengruppe','Hauptgruppe: s + p der äußersten Schale (= Gruppennummer). Nebengruppe: s + d.'],
+['o','Lewis-Schreibweise','Punkt = einzelnes Elektron, Strich = Elektronenpaar. Nur die Valenzelektronen werden gezeichnet.'],
+['m','Was ist 1 mol?','6,022 · 10²³ Teilchen (Avogadro-Konstante)'],
+['m','Formeln n, m, M','n = m / M<br>m = n · M<br>M = m / n'],
+['m','Teilchenzahl N','N = n · N<sub>A</sub> = n · 6,022 · 10²³'],
+['m','Molmasse M','Masse von 1 mol eines Stoffes in g/mol = Summe der Atommassen. H₂O: 2·1 + 16 = 18 g/mol'],
+['m','Wie viel mol sind 88 g CO₂?','M = 12 + 2·16 = 44 g/mol → n = 88 / 44 = 2 mol'],
+['m','Masse von 3 mol NH₃?','M = 14 + 3 = 17 g/mol → m = 3 · 17 = 51 g'],
+['m','Molmasse H₂SO₄','2·1 + 32 + 4·16 = 98 g/mol'],
+['m','Warum ist Cl im PSE 35,5 u?','Isotopengemisch: 75 % ³⁵Cl und 25 % ³⁷Cl → (75·35 + 25·37)/100 = 35,5'],
+['p','Ionisierungsenergie','Energie, um ein Elektron zu entfernen (es entstehen Kationen). Sie steigt nach rechts und sinkt nach unten.'],
+['p','Massiver Anstieg der Ionisierungsenergie – wann?','Wenn alle Außenelektronen weg sind und ein Elektron aus einer inneren, voll besetzten Schale entfernt werden muss.'],
+['p','Elektronenaffinität','Energie, die frei wird, wenn ein neutrales Atom ein Elektron aufnimmt (es entstehen Anionen).'],
+['p','Elektronegativität','Wie stark ein Atom Bindungselektronen anzieht. Sie steigt nach rechts oben, F ist mit 4,0 am höchsten.'],
+['p','Atomradius-Trend','Nach unten größer (mehr Schalen), nach rechts kleiner (mehr Protonen ziehen stärker).'],
+['p','Warum K > Li?','K hat mehr Schalen.'],
+['p','Alkalimetalle','1. Gruppe, s¹. Weich, sehr reaktiv, unter Paraffinöl aufbewahrt, bilden Me⁺, mit Wasser entstehen Lauge und H₂.'],
+['p','Natrium + Wasser','2 Na + 2 H₂O → 2 NaOH + H₂ (die Lösung ist basisch)'],
+['p','Halogene','17. Gruppe, s²p⁵, 7 VE. Zweiatomig (F₂, Cl₂, Br₂, I₂), giftig, „Salzbildner“, bilden X⁻.'],
+['p','Edelgase','18. Gruppe, s²p⁶. Volle Außenschale, reaktionsträge, einatomig, leuchten in Spektralröhren.'],
+['p','Sublimieren und Resublimieren','Sublimieren: fest → gasförmig direkt (Iod).<br>Resublimieren: gasförmig → fest direkt.'],
+['b','Oktettregel','Atome streben 8 Außenelektronen an (Edelgaszustand).'],
+['b','Die 3 Bindungsarten','Metall + Nichtmetall: Ionenbindung<br>Nichtmetall + Nichtmetall: Atombindung<br>Metall + Metall: Metallbindung'],
+['b','Hauptvalenzkräfte und Nebenvalenzkräfte','Hauptvalenzkräfte bauen Moleküle und Gitter auf (Atom-, Ionen-, Metallbindung).<br>Nebenvalenzkräfte wirken zwischen Molekülen (Van-der-Waals, Dipol-Dipol, H-Brücken).'],
+['b','Bindendes und freies Elektronenpaar','Bindend: gehört zwei Atomen gemeinsam (Strich zwischen Atomen). Frei: gehört nur einem Atom (Strich am Atom).'],
+['b','Atomorbital und Molekülorbital','Zwei einfach besetzte Atomorbitale überlappen zu einem doppelt besetzten Molekülorbital.'],
+['b','Summenformel und Strukturformel','Summenformel: welche Atome wie oft (H₂O). Strukturformel: wie sie verbunden sind, mit allen Elektronenpaaren.'],
+['b','ΔEN-Grenzen','unter 0,5: unpolar<br>0,5–1,7: polare Atombindung<br>über 1,7: Ionenbindung'],
+['b','Dipolmolekül','Ein Molekül mit getrennten Ladungsschwerpunkten (δ+ und δ−), weil die Dipole sich nicht aufheben.'],
+['b','Warum ist CO₂ unpolar?','Es hat polare Bindungen, ist aber linear und symmetrisch. Die Dipole heben sich auf.'],
+['b','Warum ist H₂O polar?','Die 2 freien Elektronenpaare am O machen es gewinkelt, die Ladungsschwerpunkte fallen nicht zusammen.'],
+['b','Van-der-Waals-Kräfte','Schwächste Nebenvalenzkraft: spontane und induzierte Dipole durch kurz verschobene Elektronen. Wirkt auch bei unpolaren Molekülen.'],
+['b','Wasserstoffbrücken','H, das an F, O oder N gebunden ist, zieht das freie Elektronenpaar eines F-, O- oder N-Atoms eines Nachbarmoleküls an. Stärkste Nebenvalenzkraft.'],
+['b','sp³-Hybridisierung','2s + drei 2p → 4 gleichwertige sp³-Orbitale, Tetraeder mit 109,5°. Darum bildet C 4 Bindungen (CH₄).'],
+['b','Alkane, Alkene, Alkine','Alkane CₙH₂ₙ₊₂ (Einfachbindungen)<br>Alkene CₙH₂ₙ (C=C)<br>Alkine CₙH₂ₙ₋₂ (C≡C)'],
+['b','Isomere','Gleiche Summenformel, verschiedene Strukturformeln (Butan und Methylpropan, beide C₄H₁₀).']];
+let fcTopic='all',deck=[],di=0;
+$('#fcTopics').innerHTML=`<button class="chip" data-k="all" aria-pressed="true">Alle</button>`+Object.entries(TOP).map(([k,v])=>`<button class="chip" data-k="${k}" aria-pressed="false">${v}</button>`).join('');
+function buildDeck(){deck=CARDS.map((c,i)=>i).filter(i=>(fcTopic=='all'||CARDS[i][0]==fcTopic)&&(!$('#fcOnly').checked||!S.known[i]));di=0;showCard()}
+function showCard(){const fc=$('#fc');fc.classList.remove('flip');const inTop=CARDS.map((c,i)=>i).filter(i=>fcTopic=='all'||CARDS[i][0]==fcTopic);
+ const kn=inTop.filter(i=>S.known[i]).length;$('#fcBar').style.width=(inTop.length?kn/inTop.length*100:0)+'%';
+ if(!deck.length){$('#fcQ').textContent='Alles gewusst!';$('#fcA').textContent='Schalte „nur noch nicht gewusste“ aus oder setz den Fortschritt zurück.';$('#fcPos').textContent=kn+' / '+inTop.length+' gewusst';$('#fcT1').textContent='';return}
+ const c=CARDS[deck[di%deck.length]];setTimeout(()=>{$('#fcA').innerHTML=c[2];$('#fcT2').textContent=TOP[c[0]]},150);$('#fcQ').innerHTML=c[1];$('#fcT1').textContent=TOP[c[0]];
+ $('#fcPos').textContent='Karte '+(di%deck.length+1)+' / '+deck.length+' · '+kn+' gewusst'}
+$('#fc').onclick=()=>$('#fc').classList.toggle('flip');
+$('#fc').onkeydown=e=>{if(e.key==' '||e.key=='Enter'){e.preventDefault();$('#fc').classList.toggle('flip')}};
+$('#fcYes').onclick=()=>{if(!deck.length)return;S.known[deck[di%deck.length]]=1;save();if($('#fcOnly').checked){deck.splice(di%deck.length,1)}else di++;showCard()};
+$('#fcNo').onclick=()=>{if(!deck.length)return;delete S.known[deck[di%deck.length]];save();di++;showCard()};
+$('#fcShuf').onclick=()=>{deck=shuffle(deck);di=0;showCard()};
+$('#fcOnly').onchange=buildDeck;
+$('#fcReset').onclick=()=>{S.known={};save();buildDeck()};
+$$('#fcTopics .chip').forEach(c=>c.onclick=()=>{fcTopic=c.dataset.k;$$('#fcTopics .chip').forEach(x=>x.setAttribute('aria-pressed',x==c));buildDeck()});
+buildDeck();
+
+/* quiz */
+const QZ=[
+['Was beobachtete Rutherford beim Streuversuch?',['Fast alle α-Teilchen gingen durch, wenige wurden abgelenkt oder prallten zurück','Alle α-Teilchen prallten zurück','Kein Teilchen kam durch die Goldfolie','Alle Teilchen wurden gleich stark abgelenkt'],'Daraus folgt: Das Atom ist fast leer, mit einem winzigen positiven Kern.'],
+['Welches Atommodell hatte als erstes einen Atomkern?',['Rutherford (1911)','Dalton (1803)','Thomson (1897)','Schrödinger (1926)'],'Rutherford schloss aus dem Streuversuch auf einen kleinen, positiven Kern.'],
+['Wie heißt Thomsons Atommodell?',['Rosinenkuchenmodell','Kugelmodell','Zwiebelmodell','Orbitalmodell'],'Elektronen sind wie Rosinen in einer positiven Masse verteilt.'],
+['Wie viele Neutronen hat ²³₁₁Na?',['12','11','23','34'],'Neutronen = A − Z = 23 − 11 = 12'],
+['Wie viele Elektronen hat Cl⁻?',['18','17','16','35'],'Chlor hat 17 Protonen. Als Anion mit Ladung −1 hat es ein Elektron mehr: 18.'],
+['Isotope eines Elements unterscheiden sich in der Anzahl der …',['Neutronen','Protonen','Elektronen','Valenzelektronen'],'Gleiche Protonenzahl (sonst wäre es ein anderes Element), unterschiedliche Neutronenzahl.'],
+['Warum leuchtet Natrium in der Flamme gelb?',['Angeregte Elektronen fallen zurück und geben die Energie als Licht bestimmter Farbe ab','Natrium verbrennt mit Sauerstoff','Die Flamme färbt das Metall','Protonen werden aus dem Kern abgegeben'],'Die Energiedifferenz zwischen den Schalen bestimmt die Farbe.'],
+['Wozu dient das Kobaltglas bei der Flammenfärbung?',['Es filtert das gelbe Natriumlicht, damit man die Kaliumflamme sieht','Es macht die Flamme heißer','Es färbt die Flamme blau','Es schützt vor Strahlung'],'Na-Verunreinigungen überstrahlen sonst das schwache Violett von Kalium.'],
+['Wie viele Elektronen passen maximal in die d-Orbitale einer Schale?',['10','6','14','5'],'5 d-Orbitale mit je 2 Elektronen = 10'],
+['Was besagt das Pauli-Prinzip?',['Ein Orbital hat max. 2 Elektronen mit verschiedenem Spin','Orbitale werden zuerst einzeln besetzt','Energiearme Orbitale werden zuerst besetzt','Elektronen kreisen auf festen Bahnen'],'Zwei Elektronen stimmen nie in allen 4 Quantenzahlen überein.'],
+['Was besagt die Hund\'sche Regel?',['Energiegleiche Orbitale werden zuerst einzeln besetzt','Ein Orbital fasst max. 2 Elektronen','4s wird nach 3d besetzt','Jede Schale fasst 8 Elektronen'],'Zum Beispiel 2p³: ↑ ↑ ↑ und nicht ↑↓ ↑'],
+['Welches Orbital wird direkt nach 4s besetzt?',['3d','4p','4d','5s'],'Reihenfolge: … 3p → 4s → 3d → 4p …'],
+['Welche Elektronenkonfiguration hat Chrom?',['[Ar] 4s¹ 3d⁵','[Ar] 4s² 3d⁴','[Ar] 3d⁶','[Kr] 4s¹ 3d⁵'],'Ausnahme: Halb volle d-Orbitale sind stabiler.'],
+['Verkürzte Elektronenkonfiguration von Schwefel?',['[Ne] 3s² 3p⁴','[Ar] 3s² 3p⁴','[Ne] 3s² 3p⁶','[He] 3s² 3p⁴'],'S hat 16 Elektronen: 10 aus [Ne] plus 6.'],
+['Wie viele Valenzelektronen hat Phosphor?',['5','3','15','7'],'P steht in Gruppe 15: 3s² 3p³, also 5 VE.'],
+['Molmasse von H₂SO₄?',['98 g/mol','108 g/mol','50 g/mol','82 g/mol'],'2·1 + 32 + 4·16 = 98'],
+['Wie viel mol sind 88 g CO₂?',['2 mol','0,5 mol','44 mol','88 mol'],'n = m / M = 88 / 44 = 2'],
+['Welche Masse haben 3 mol NH₃?',['51 g','17 g','5,7 g','34 g'],'m = n · M = 3 · 17 = 51 g'],
+['Wie viele Teilchen sind in 0,5 mol?',['3,011 · 10²³','6,022 · 10²³','1,2 · 10²⁴','0,5 · 10²³'],'N = 0,5 · 6,022 · 10²³'],
+['In welche Richtung nimmt die Elektronegativität im PSE zu?',['Nach rechts oben','Nach links unten','Nach rechts unten','Sie ist überall gleich'],'Fluor (rechts oben) hat mit 4,0 die höchste EN.'],
+['Warum ist der Atomradius von K größer als der von Li?',['K hat mehr Schalen','K hat weniger Protonen','K hat weniger Elektronen','K ist ein Edelgas'],'Nach unten im PSE kommen Schalen dazu.'],
+['Was ist die Ionisierungsenergie?',['Energie, um ein Elektron zu entfernen','Energie, die bei Elektronenaufnahme frei wird','Anziehung von Bindungselektronen','Energie einer chemischen Bindung'],'Dabei entsteht ein Kation.'],
+['Welche Bindung liegt in NaCl vor?',['Ionenbindung','unpolare Atombindung','Metallbindung','Wasserstoffbrücke'],'Metall + Nichtmetall, ΔEN > 1,7'],
+['Welches Molekül ist unpolar?',['CO₂','H₂O','NH₃','HCl'],'CO₂ ist linear, die Dipole heben sich auf.'],
+['Wie viele freie Elektronenpaare hat das O-Atom in H₂O?',['2','1','0','4'],'O hat 6 VE: 2 binden zu den H-Atomen, 4 bilden 2 freie Paare.'],
+['Welche Bindung hat N₂?',['Dreifachbindung','Einfachbindung','Doppelbindung','Ionenbindung'],'|N≡N| – jedes N erreicht so das Oktett.'],
+['Wasserstoffbrücken entstehen zwischen …',['H an F/O/N und einem freien Elektronenpaar von F/O/N','zwei unpolaren Molekülen','Metallatomen','Ionen im Gitter'],'Die stärkste Nebenvalenzkraft, z. B. im Wasser.'],
+['Was sind Van-der-Waals-Kräfte?',['Schwache Kräfte durch spontane und induzierte Dipole','Bindungen zwischen Ionen','Kovalente Bindungen','Kräfte im Atomkern'],'Sie wirken zwischen allen Molekülen, auch unpolaren.'],
+['Allgemeine Formel der Alkene?',['CₙH₂ₙ','CₙH₂ₙ₊₂','CₙH₂ₙ₋₂','CₙHₙ'],'Eine Doppelbindung: Ethen C₂H₄'],
+['Was sind Isomere?',['Gleiche Summenformel, andere Strukturformel','Gleiche Protonenzahl, andere Neutronenzahl','Moleküle mit Doppelbindung','Ionen mit gleicher Ladung'],'Zum Beispiel Butan und Methylpropan (C₄H₁₀). Nicht mit Isotopen verwechseln!'],
+['Was passiert bei der sp³-Hybridisierung?',['1 s- und 3 p-Orbitale werden zu 4 gleichwertigen Hybridorbitalen','Ein Elektron wird abgegeben','Zwei Atome tauschen Elektronen','Ein d-Orbital wird besetzt'],'Tetraeder mit 109,5°, deshalb hat C 4 Bindungen.'],
+['Was bedeutet Sublimieren?',['fest → gasförmig direkt','flüssig → gasförmig','gasförmig → fest direkt','fest → flüssig'],'Iod sublimiert zu violettem Dampf.'],
+['Wie viele Valenzelektronen haben Halogene?',['7','1','8','2'],'s² p⁵'],
+['Was entsteht bei Natrium + Wasser?',['Natronlauge und Wasserstoff','Kochsalz und Sauerstoff','Natriumoxid und Wasser','Nur Wasserstoff'],'2 Na + 2 H₂O → 2 NaOH + H₂'],
+['Welches Element hat die höchste Elektronegativität?',['Fluor','Sauerstoff','Chlor','Helium'],'F: EN = 4,0'],
+['Was beschreibt die Hauptquantenzahl n?',['Das Hauptenergieniveau (die Schale)','Die Orbitalform','Den Spin','Die Anzahl der Protonen'],'n = 1, 2, 3 … entspricht K, L, M …']];
+let qs=[],qi=0,qsc=0;
+function qStart(){qs=shuffle(QZ).slice(0,10);qi=0;qsc=0;qShow()}
+function qShow(){const b=$('#qBox');
+ if(qi>=qs.length){const pc=Math.round(qsc/qs.length*100);if(pc>S.quiz){S.quiz=pc;save()}
+  b.innerHTML=`<div style="text-align:center"><div class="big">${qsc} / ${qs.length}</div><p>${pc>=90?'Stark, du bist bereit!':pc>=60?'Gut! Schau dir die falschen Themen nochmal im Lernzettel an.':'Lies die Lernzettel nochmal durch und versuch es dann erneut.'}</p><button class="btn pri" id="qAgain">Neue Runde</button></div>`;$('#qAgain').onclick=qStart;return}
+ const [q,o,ex]=qs[qi],opts=shuffle(o);
+ b.innerHTML=`<div class="qtop"><span>Frage ${qi+1} von ${qs.length}</span><span>${qsc} richtig</span></div><div class="bar" style="margin:8px 0"><i style="width:${qi/qs.length*100}%"></i></div><p class="qq">${q}</p><div class="opts">${opts.map((t,i)=>`<button class="opt" data-i="${i}">${t}</button>`).join('')}</div><div id="qEx"></div>`;
+ $$('.opt').forEach(btn=>btn.onclick=()=>{const right=opts[btn.dataset.i]==o[0];if(right){qsc++;win()}
+  $$('.opt').forEach(x=>{x.disabled=true;if(opts[x.dataset.i]==o[0])x.classList.add('r')});if(!right)btn.classList.add('w');
+  $('#qEx').innerHTML=`<p class="${right?'ok':'bad'}">${right?'Richtig!':'Leider falsch.'}</p><p>${ex}</p><button class="btn pri" id="qNext">${qi+1<qs.length?'Weiter':'Ergebnis'}</button>`;$('#qNext').onclick=()=>{qi++;qShow()};$('#qNext').focus()})}
+qStart();
+
+/* trainer tabs */
+$$('#trTabs .chip').forEach(c=>c.onclick=()=>{$$('#trTabs .chip').forEach(x=>x.setAttribute('aria-pressed',x==c));$$('.tr').forEach(t=>t.classList.toggle('on',t.id=='t-'+c.dataset.t));if(c.dataset.t=='struktur')sizePad()});
+$$('#trTabs .chip')[0].setAttribute('aria-pressed','true');$('#t-konfig').classList.add('on');
+
+/* config trainer */
+const KPOOL=EL.filter(e=>![41,44,45,46,78].includes(e.z));let kz=16;
+$('#kPick').innerHTML='<option value="">zufällig</option>'+KPOOL.map(e=>`<option value="${e.z}">${e.z} ${e.s} – ${e.n}</option>`).join('');
+function kSet(z){kz=z;const e=byZ[z];$('#kZ').textContent=z;$('#kS').textContent=e.s;$('#kN').textContent=e.n+(EXC[z]?' (Achtung, Ausnahme!)':'');['#kIn1','#kIn2'].forEach(s=>$(s).value='');$('#kP1').textContent=$('#kP2').textContent=$('#kFb').innerHTML=''}
+function kNew(){kSet(pick(KPOOL.filter(e=>e.z>4)).z)}
+$('#kIn1').oninput=e=>$('#kP1').textContent=prettyIn(e.target.value);
+$('#kIn2').oninput=e=>$('#kP2').textContent=prettyIn(e.target.value);
+$('#kChk').onclick=()=>{const out=[];let good=0;const a=$('#kIn1').value.trim(),b=$('#kIn2').value.trim();
+ if(a){const p=parseCfg(a);if(p.core)out.push('<span class="bad">Ausgeschrieben bitte ohne [Edelgas].</span>');else{const w=compare(kz,p);if(!w.length){out.push('<span class="ok">Ausgeschrieben: richtig ✓</span>');good++}else out.push(`<span class="bad">Ausgeschrieben: Prüf ${w.join(', ')}.</span> Gesamt ${Object.values(p.map).reduce((s,x)=>s+x,0)} statt ${kz} e⁻.`)}}
+ if(b){const p=parseCfg(b);if(kz>2&&!p.core)out.push('<span class="bad">Verkürzt fehlt das Edelgas in [ ].</span>');else if(p.core==-1)out.push('<span class="bad">Das ist kein Edelgas in der Klammer.</span>');else{const w=compare(kz,p);if(!w.length){out.push('<span class="ok">Verkürzt: richtig ✓</span>');good++;if(p.core&&p.core!==coreOf(kz))out.push('Tipp: Nimm das nächstkleinere Edelgas, ['+NG[coreOf(kz)]+'].')}else out.push(`<span class="bad">Verkürzt: Prüf ${w.join(', ')}.</span>`)}}
+ if(!a&&!b)out.push('Schreib zuerst etwas hinein.');if(good)win();$('#kFb').innerHTML=out.join('<br>')};
+$('#kSol').onclick=()=>{$('#kFb').innerHTML=`<div class="work">${fmt(cfg(kz))}<br>${short(kz)}</div>`+(EXC[kz]?'<p>Ausnahme: Halb volle bzw. volle d-Orbitale sind stabiler.</p>':'')};
+$('#kNew').onclick=()=>{$('#kPick').value='';kNew()};
+$('#kPick').onchange=e=>e.target.value?kSet(+e.target.value):kNew();
+[$('#kIn1'),$('#kIn2')].forEach(i=>i.onkeydown=e=>{if(e.key=='Enter')$('#kChk').click()});
+kSet(38);
+
+/* box diagram */
+let bz=13,bs={};
+$('#bPick').innerHTML='<option value="">zufällig</option>'+EL.filter(e=>e.z<=36).map(e=>`<option value="${e.z}">${e.z} ${e.s} – ${e.n}</option>`).join('');
+function bRows(z){const c=cfg(z),last=Math.max(...c.map(x=>ORD.indexOf(x[0])));return ORD.slice(0,Math.min(last+2,ORD.indexOf('4p')+1))}
+function bSet(z){bz=z;const e=byZ[z];$('#bZ').textContent=z;$('#bS').textContent=e.s;$('#bN').textContent=e.n+' ('+z+' Elektronen)';bs={};$('#bFb').innerHTML='';bDraw()}
+function bDraw(cls={}){const rows=bRows(bz).reverse();const col={s:1,p:2,d:3};
+ $('#bGrid').innerHTML=rows.map((l,r)=>{const n=CAP[l[1]]/2;return `<div class="kr" style="grid-row:${r+1};grid-column:${col[l[1]]}"><div class="kb">${Array.from({length:n},(_,i)=>{const v=(bs[l]||[])[i]||0;return `<button class="box ${cls[l]||''}" data-l="${l}" data-i="${i}" aria-label="${l} Kästchen ${i+1}">${v==1?'↑':v==2?'↑↓':''}</button>`}).join('')}</div><span>${l}</span></div>`}).join('');
+ $$('#bGrid .box').forEach(b=>b.onclick=()=>{const l=b.dataset.l,i=+b.dataset.i;bs[l]=bs[l]||Array(CAP[l[1]]/2).fill(0);bs[l][i]=(bs[l][i]+1)%3;bDraw()})}
+$('#bChk').onclick=()=>{const exp=toMap(cfg(bz)),cls={},msg=[];let ok=true;
+ for(const l of bRows(bz)){const arr=bs[l]||[],cnt=arr.reduce((s,x)=>s+x,0),e=exp[l]||0,nb=CAP[l[1]]/2;
+  if(cnt!==e){ok=false;cls[l]='x';msg.push(`${l}: ${cnt} statt ${e} Elektronen`)}
+  else if(e>0){const dbl=arr.filter(x=>x==2).length,need=Math.max(0,e-nb);if(dbl!==need){ok=false;cls[l]='x';msg.push(`${l}: Hund'sche Regel! Erst alle Kästchen einzeln füllen.`)}else cls[l]='g'}}
+ bDraw(cls);$('#bFb').innerHTML=ok?'<span class="ok">Perfekt ✓ – Energieprinzip, Pauli und Hund passen.</span>':'<span class="bad">'+msg.join('<br>')+'</span>';if(ok)win()};
+$('#bSol').onclick=()=>{bs={};for(const [l,c] of cfg(bz)){const nb=CAP[l[1]]/2,a=Array(nb).fill(0);for(let i=0;i<c;i++)a[i%nb]++;bs[l]=a}bDraw();$('#bFb').innerHTML='Lösung: <span class="mono">'+fmt(cfg(bz))+'</span>'};
+$('#bClr').onclick=()=>{bs={};bDraw();$('#bFb').innerHTML=''};
+$('#bNew').onclick=()=>{$('#bPick').value='';bSet(pick(EL.filter(e=>e.z>=5&&e.z<=36)).z)};
+$('#bPick').onchange=e=>e.target.value?bSet(+e.target.value):$('#bNew').click();
+bSet(13);
+
+/* structure trainer */
+const pad=$('#pad'),ctx=pad.getContext('2d');let drawing=false,pol=null,cur=MOL[0];
+function sizePad(){const r=pad.getBoundingClientRect(),dpr=devicePixelRatio||1;if(!r.width)return;const img=pad.width?ctx.getImageData(0,0,pad.width,pad.height):null;pad.width=r.width*dpr;pad.height=r.height*dpr;ctx.scale(dpr,dpr);ctx.lineCap=ctx.lineJoin='round';ctx.lineWidth=3;ctx.strokeStyle=getComputedStyle(document.body).color}
+const ppos=e=>{const r=pad.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+pad.onpointerdown=e=>{drawing=true;pad.setPointerCapture(e.pointerId);ctx.strokeStyle=getComputedStyle(document.body).color;ctx.beginPath();ctx.moveTo(...ppos(e))};
+pad.onpointermove=e=>{if(!drawing)return;ctx.lineTo(...ppos(e));ctx.stroke()};
+pad.onpointerup=pad.onpointercancel=()=>drawing=false;
+const clearPad=()=>{const dpr=devicePixelRatio||1;ctx.clearRect(0,0,pad.width/dpr,pad.height/dpr)};
+$('#pClr').onclick=clearPad;
+$('#sPick').innerHTML=MOL.map((m,i)=>`<option value="${i}">${m.f} – ${m.n}</option>`).join('');
+function sSet(i){cur=MOL[i];$('#sPick').value=i;$('#sT').textContent='Zeichne '+cur.f+' ('+cur.n+')';$('#sB').value=$('#sF').value='';pol=null;$$('#sPol .btn').forEach(b=>b.setAttribute('aria-pressed','false'));$('#sFb').innerHTML='';$('#sSol').innerHTML='<span style="color:var(--mut)">Die Lösung erscheint hier.</span>';clearPad()}
+$$('#sPol .btn').forEach(b=>b.onclick=()=>{pol=+b.dataset.p;$$('#sPol .btn').forEach(x=>x.setAttribute('aria-pressed',x==b))});
+$('#sChk').onclick=()=>{const r=[];let all=true;const bp=$('#sB').value,lp=$('#sF').value;
+ if(bp!==''){const ok=+bp==cur.bp;all=all&&ok;r.push(`<span class="${ok?'ok':'bad'}">Bindende EP: ${ok?'richtig':'es sind '+cur.bp}</span>`)}
+ if(lp!==''){const ok=+lp==cur.lp;all=all&&ok;r.push(`<span class="${ok?'ok':'bad'}">Freie EP: ${ok?'richtig':'es sind '+cur.lp}</span>`)}
+ if(pol!==null){const ok=pol==cur.p;all=all&&ok;r.push(`<span class="${ok?'ok':'bad'}">${ok?'Richtig':'Falsch'}: ${cur.p?'polar (Dipol)':'unpolar'}</span>`)}
+ if(r.length&&all)win();$('#sFb').innerHTML=r.join('<br>');
+ $('#sSol').innerHTML=`<div style="text-align:center">${lewis(cur)}<p style="margin:6px 0 0"><b>${cur.f}</b>: ${cur.bp} bindende, ${cur.lp} freie Elektronenpaare</p><p style="margin:4px 0 0;text-align:left">${cur.w}</p></div>`};
+$('#sNew').onclick=()=>sSet(Math.floor(Math.random()*MOL.length));
+$('#sPick').onchange=e=>sSet(+e.target.value);
+sSet(0);addEventListener('resize',sizePad);
+
+/* mol trainer */
+const NA=6.022e23;
+const SUB=[['Wasser','H₂O',18,'2·1 + 16'],['Kohlenstoffdioxid','CO₂',44,'12 + 2·16'],['Natriumchlorid','NaCl',58.5,'23 + 35,5'],['Ammoniak','NH₃',17,'14 + 3·1'],['Methan','CH₄',16,'12 + 4·1'],['Glucose','C₆H₁₂O₆',180,'6·12 + 12·1 + 6·16'],['Ethanol','C₂H₅OH',46,'2·12 + 6·1 + 16'],['Schwefelsäure','H₂SO₄',98,'2·1 + 32 + 4·16'],['Salpetersäure','HNO₃',63,'1 + 14 + 3·16'],['Calciumcarbonat','CaCO₃',100,'40 + 12 + 3·16'],['Sauerstoff','O₂',32,'2·16'],['Saccharose','C₁₂H₂₂O₁₁',342,'12·12 + 22·1 + 11·16'],['Essigsäure','CH₃COOH',60,'2·12 + 4·1 + 2·16'],['Natriumhydroxid','NaOH',40,'23 + 16 + 1'],['Magnesiumoxid','MgO',40,'24 + 16'],['Eisen','Fe',56,'56'],['Aluminium','Al',27,'27']];
+let mt={};
+function mNew(){const s=pick(SUB),t=Math.floor(Math.random()*5),M=s[2],Ms=`M(${s[1]}) = ${s[3]} = ${fx(M)} g/mol`;
+ if(t==0)mt={q:`Berechne die Molmasse von ${s[0]} (${s[1]}).`,a:M,u:'g/mol',w:Ms};
+ if(t==1){const n=pick([.25,.5,1.5,2,3,5,1.7,.2]);mt={q:`Welche Masse haben ${fx(n)} mol ${s[1]}?`,a:n*M,u:'g',w:`${Ms}<br>m = n · M = ${fx(n)} mol · ${fx(M)} g/mol = ${fx(n*M)} g`}}
+ if(t==2){const m=pick([10,25,50,100,250,500,1000]);mt={q:`Wie viel mol sind ${m} g ${s[1]}?`,a:m/M,u:'mol',w:`${Ms}<br>n = m / M = ${m} g / ${fx(M)} g/mol = ${fx(m/M,3)} mol`}}
+ if(t==3){const n=pick([.5,2,.1,3,.25,1.5]);mt={q:`Wie viele Teilchen sind in ${fx(n)} mol ${s[1]}?`,a:n*NA,u:'Teilchen',w:`N = n · N<sub>A</sub> = ${fx(n)} · 6,022·10²³ = ${sci(n*NA)}`}}
+ if(t==4){const m=pick([9,18,32,44,100,1]);mt={q:`Wie viele Teilchen sind in ${m} g ${s[1]}?`,a:m/M*NA,u:'Teilchen',w:`${Ms}<br>n = ${m} / ${fx(M)} = ${fx(m/M,4)} mol<br>N = n · 6,022·10²³ = ${sci(m/M*NA)}`}}
+ $('#mQ').textContent=mt.q;$('#mU').textContent=mt.u;$('#mIn').value='';$('#mFb').innerHTML=''}
+function num(s){s=s.replace(/\s/g,'').replace(/[⁰¹²³⁴⁵⁶⁷⁸⁹⁻]+/g,m=>'^'+[...m].map(c=>c=='⁻'?'-':SUPD.indexOf(c)).join('')).replace(/,/g,'.').replace(/(?:[·*x×]|\\cdot)?10\^/i,'e');return parseFloat(s)}
+$('#mChk').onclick=()=>{const v=num($('#mIn').value);if(isNaN(v)){$('#mFb').innerHTML='Gib eine Zahl ein.';return}
+ const ok=Math.abs(v-mt.a)/mt.a<.015;if(ok)win();$('#mFb').innerHTML=ok?`<span class="ok">Richtig ✓</span><div class="work">${mt.w}</div>`:'<span class="bad">Noch nicht. Prüf die Formel oder tipp auf „Lösungsweg“.</span>'};
+$('#mSol').onclick=()=>$('#mFb').innerHTML=`<div class="work">${mt.w}</div>`;
+$('#mNew').onclick=mNew;$('#mIn').onkeydown=e=>{if(e.key=='Enter')$('#mChk').click()};
+mNew();
+
+/* dEN trainer */
+const PAIRS=[['H','Cl'],['H','O'],['C','H'],['Na','Cl'],['H','H'],['C','O'],['N','H'],['Mg','O'],['C','Cl'],['K','F'],['S','O'],['Cl','Cl'],['Li','F'],['Ca','O'],['C','S'],['Al','Cl'],['K','Cl'],['N','O'],['Mg','Cl'],['O','O']];
+const ENs=s=>EL.find(e=>e.s==s).en;let dp;
+function dNew(){dp=pick(PAIRS);$('#dQ').textContent=dp[0]+' – '+dp[1];$('#dE').textContent=`EN(${dp[0]}) = ${fx(ENs(dp[0]))} · EN(${dp[1]}) = ${fx(ENs(dp[1]))}`;$('#dFb').innerHTML='';$$('#dOpt .btn').forEach(b=>b.disabled=false)}
+$$('#dOpt .btn').forEach(b=>b.onclick=()=>{const d=Math.abs(ENs(dp[0])-ENs(dp[1])),c=d<.5?0:d<=1.7?1:2,ok=+b.dataset.c==c;if(ok)win();$$('#dOpt .btn').forEach(x=>x.disabled=true);
+ $('#dFb').innerHTML=`<span class="${ok?'ok':'bad'}">${ok?'Richtig ✓':'Falsch'}</span> ΔEN = ${fx(d)} → ${['unpolare Atombindung','polare Atombindung','Ionenbindung'][c]}`});
+$('#dNew').onclick=dNew;dNew();
+
+/* periodic table */
+const CAT={alk:[3,11,19,37,55],erd:[4,12,20,38,56],hal:[9,17,35,53,85],edel:[2,10,18,36,54,86],nm:[1,6,7,8,15,16,34],hm:[5,14,32,33,51,52],met:[13,31,49,50,81,82,83,84]};
+const CATN={alk:'Alkalimetalle',erd:'Erdalkalimetalle',ueb:'Übergangsmetalle',met:'Metalle',hm:'Halbmetalle',nm:'Nichtmetalle',hal:'Halogene',edel:'Edelgase'};
+const catOf=z=>Object.keys(CAT).find(k=>CAT[k].includes(z))||'ueb';
+const FLAME={3:'karminrot',11:'gelb',19:'violett (durch Kobaltglas sichtbar)',37:'rotviolett',55:'blauviolett',20:'ziegelrot',38:'rot',56:'grün',29:'blaugrün'};
+function pos(z){if(z==1)return[1,1];if(z==2)return[1,18];const P=[[3,10,2],[11,18,3],[19,36,4],[37,54,5],[55,86,6]];for(const [a,b,p] of P)if(z>=a&&z<=b){const i=z-a;if(p<=3)return[p,i<2?i+1:i+11];if(p<6)return[p,i+1];return[6,z<=56?i+1:z-68]}}
+let pMode='cat',psel=11;
+function enCol(en){if(!en)return 'var(--pan)';const t=Math.round((en-.7)/3.3*100);return `color-mix(in oklab,#e0115f ${t}%,#bfe9ff)`}
+function pDraw(){$('#pse').innerHTML=EL.map(e=>{const [r,c]=pos(e.z);const st=pMode=='en'?`background:${enCol(e.en)}`:'';return `<button class="tile c-${catOf(e.z)} ${e.z==psel?'sel':''}" style="grid-row:${r};grid-column:${c};${st}" data-z="${e.z}" aria-label="${e.n}"><small>${e.z}</small>${e.s}</button>`}).join('')+`<div class="tile c-la" style="grid-row:6;grid-column:3">La–Lu</div>`;
+ $$('#pse .tile[data-z]').forEach(t=>t.onclick=()=>{psel=+t.dataset.z;pDraw();pDet()});
+ $('#pLeg').innerHTML=pMode=='cat'?Object.entries(CATN).map(([k,v])=>`<span><i class="c-${k}"></i>${v}</span>`).join(''):`<span><i style="background:${enCol(.8)}"></i>niedrige EN (Cs 0,79)</span><span><i style="background:${enCol(2.4)}"></i>mittel</span><span><i style="background:${enCol(4)}"></i>hohe EN (F 3,98)</span><span><i style="background:var(--pan);border:1px solid var(--line)"></i>keine (Edelgase)</span>`}
+function pDet(){const e=byZ[psel],[r,c]=pos(e.z),cat=catOf(e.z),main=c<=2||c>=13;
+ const cf=cfg(e.z),outer=cf.filter(([l])=>+l[0]==r&&(l[1]=='s'||l[1]=='p')).reduce((s,x)=>s+x[1],0),ve=main?(e.z==2?2:outer):cf.filter(([l])=>(+l[0]==r&&l[1]=='s')||(+l[0]==r-1&&l[1]=='d')).reduce((s,x)=>s+x[1],0);
+ $('#pDet').innerHTML=`<div class="bigt c-${cat}" ${pMode=='en'?`style="background:${enCol(e.en)}"`:''}><span class="z">${e.z}</span><span class="e">${e.en?'EN '+fx(e.en):''}</span><b>${e.s}</b><span class="m">${fx(e.m)} u</span></div>
+ <div><h3>${e.n}</h3><div class="tw"><table><tr><th>Periode / Gruppe</th><td>${r} / ${c}${main?' (Hauptgruppe)':' (Nebengruppe)'}</td></tr><tr><th>Art</th><td>${CATN[cat]}</td></tr>
+ <tr><th>Protonen / Elektronen</th><td>${e.z} / ${e.z}</td></tr><tr><th>Molmasse</th><td>${fx(e.m)} g/mol</td></tr><tr><th>Elektronegativität</th><td>${e.en?fx(e.en):'–'}</td></tr>
+ <tr><th>Valenzelektronen</th><td>${ve}</td></tr><tr><th>Konfiguration</th><td class="cfg">${fmt(cf)}<br>${short(e.z)}${EXC[e.z]?'<br><b>Ausnahme</b>':''}</td></tr>${FLAME[e.z]?`<tr><th>Flammenfärbung</th><td>${FLAME[e.z]}</td></tr>`:''}</table></div></div>`}
+$$('#pMode .btn').forEach(b=>b.onclick=()=>{pMode=b.dataset.m;$$('#pMode .btn').forEach(x=>x.setAttribute('aria-pressed',x==b));pDraw();pDet()});
+pDraw();pDet();
+
+/* stats */
+function stats(){$('#s1').textContent=Object.keys(S.known).length+'/'+CARDS.length;$('#s2').textContent=S.quiz+' %';$('#s3').textContent=S.solved}
+stats();
+}
+</script>
+</body>
+</html>
